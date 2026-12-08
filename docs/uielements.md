@@ -155,7 +155,10 @@ Cursors can follow the guidelines given earlier as well, but most cursors are tr
 
 Icons and cursors can include transparent pixels, but should have no translucent (semitransparent) pixels except for 8-bpc icons and cursors.
 
-> **Note:** Icon formats for OS/2 Presentation Manager and Microsoft Windows allow for icons and cursors with pixels that "invert" the background's existing colors.  Describing these icon formats here is beyond the scope of this page, but see the [**`imageformat` module documentation**](https://github.com/peteroupc/classic-wallpaper/blob/main/imageformat.html).
+> **Notes:**
+>
+> 1. Icon formats for OS/2 Presentation Manager and Microsoft Windows allow for icons and cursors with pixels that "invert" the background's existing colors.  Describing these icon formats here is beyond the scope of this page, but see the [**`imageformat` module documentation**](https://github.com/peteroupc/classic-wallpaper/blob/main/imageformat.html).
+> 2. For 32-&times;-32 icons, the _Macintosh User Interface Guidelines_ (p. 237) recommend creating the black-and-white version, then the 256-color version, then the 16-color version from the 256-color version.
 
 <a id=Drawing_Style></a>
 
@@ -180,7 +183,7 @@ In general, when user-interface graphics, including icons, cursors, and illustra
 - Color gradient fills, if present on graphics with 17 to 256 colors, are subtle.
 - Icons:
     - Before 1990, icons are limited to the two colors black and white, with optional transparency.[^20]
-    - Before 1995, black-and-white icons from which a color version is derived do not use shading or hatch patterns to mimic shadows or single colors.[^21]
+    - Before 1996, black-and-white icons from which a color version is derived do not use shading or hatch patterns to mimic shadows or single colors.[^21]
     - Icons with more than 32 colors are rare; more than 64 colors, very rare.
     - Icons for toolbars, menu items, and the like do not behave like typographic symbols (dingbats), unlike the tendency in the late 2010s. For example, they are not designed in the same way as letters and digits in typography; they can be colored; and they have less harmony with accompanying text than such symbols as the at-sign `@`.[^22]
     - Larger versions of originally 32 &times; 32 icons (for example, the 48 &times; 48 version) appear the same as the  original icon but with finer but nonessential detail.[^23]
@@ -220,13 +223,13 @@ For a high degree of flexibility, new graphical user interface systems should al
     - with a different maximum number of unique colors (such as 2, 8, 16, 256, or 2<sup>24</sup> colors).
 - Animation of icons and cursors.
 
-Given a graphic with multiple variations (such as in size, colors, or being a vector graphic), a system could then choose or synthesize the appropriate version of that graphic depending on the current display mode's pixel density and which colors the mode can show.  (For example, a vector graphic could be scaled up for high-pixel-density display modes, or a 256-color icon could be dithered[^29] to the VGA palette[^14] if the display mode can show only colors in that palette.)
+Given a graphic with multiple variations (such as in size, colors, or being a vector graphic), a system could then choose or synthesize the appropriate version of that graphic depending on the current display mode's pixel density and which colors the mode can show.  (For example, a vector graphic could be scaled up for high-pixel-density display modes, or a 256-color icon could be dithered to the VGA palette[^14] if the display mode can show only colors in that palette.)
 
 <a id=Relevant_Works></a>
 
 ## Relevant Works
 
-There are many books and other works that discuss design matters on traditional user interfaces.[^30] [^9] [^31] [^32] [^33] [^34] [^35] [^36] [^37] [^38] [^39] [^40] [^41] [^42] [^43] [^44] [^45] [^46] [^47] [^48] [^49] [^50] [^16] [^51] [^52]
+There are many books and other works that discuss design matters on traditional user interfaces.[^29] [^9] [^30] [^31] [^32] [^33] [^34] [^35] [^36] [^37] [^38] [^39] [^40] [^41] [^42] [^43] [^44] [^45] [^46] [^47] [^48] [^49] [^16] [^50] [^51] [^52]
 
 <a id=Worthy_Mentions></a>
 
@@ -270,7 +273,7 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 
 [^8]: Examples include the Motif toolkit (see the section "Worthy Mentions") as well as [**Windows 10 and Windows 11**](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor).
 
-[^9]: _The Windows Interface Guidelines for Software Design_, which applies to Windows 95.
+[^9]: _The Windows Interface Guidelines for Software Design_, Microsoft Press, 1995. ISBN 1-55615-679-0.  This guide applies to Windows 95 and Windows NT 4.0.
 
 [^10]: By default in Windows versions 3.0 and 3.1, buttons possessed a 3-D look (in that they appear to have depth or elevation), but not other interface elements.  The article "Adding 3-D Effects to Controls" describes a library for these versions that gives 3-D appearances to more places in an application.
 
@@ -310,52 +313,52 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 
 [^28]: For example, an image can be drawn with four variations in width and height: 32 &times; 32, 40 &times; 40, 32 &times; 24, and 32 &times; 16 pixels.  Multiple sizes and vector versions of a graphic are useful for several reasons, including:<br>(1) to accommodate different display modes and pixel densities;<br>(2) to render parts of the graphic more crisply, especially if their [**smallest feature would measure less than twice the spacing between pixels**](http://rastertragedy.com/RTRCh1.htm).<br>They are useful for toolbar icons, for example, especially nowadays where the icon style is a single-color filled outline akin to a typographic symbol.  Indeed, even 16-&times;-15-pixel images often used as toolbar icons are, in many cases, ultimately vector graphics consisting of polygons and simple line segments.
 
-[^29]: No note text yet.
+[^29]: _The Microsoft Windows User Experience_, which applies to Windows 98 and Windows 2000.
 
-[^30]: _The Microsoft Windows User Experience_, which applies to Windows 98 and Windows 2000.
+[^30]: "Wizard 97" (1999) and "Backward Compatible Wizard 97", part of the Windows Platform SDK, April 2000.
 
-[^31]: "Wizard 97" (1999) and "Backward Compatible Wizard 97", part of the Windows Platform SDK, April 2000.
+[^31]: [**Matt Saettler, "Graphics Design and Optimization"**](https://scholar.google.com/scholar?q=Matt+Saettler,+Graphics+Design+and+Optimization), Multimedia Technical Note (Microsoft), 1992.
 
-[^32]: [**Matt Saettler, "Graphics Design and Optimization"**](https://scholar.google.com/scholar?q=Matt+Saettler,+Graphics+Design+and+Optimization), Multimedia Technical Note (Microsoft), 1992.
+[^32]: [**W. Cherry and K. Marsh, "Adding 3-D Effects to Controls"**](https://scholar.google.com/scholar?q=W.+Cherry+and+K.+Marsh,+Adding+3-D+Effects+to+Controls), Technical Note (Microsoft), 1992-1993.
 
-[^33]: [**W. Cherry and K. Marsh, "Adding 3-D Effects to Controls"**](https://scholar.google.com/scholar?q=W.+Cherry+and+K.+Marsh,+Adding+3-D+Effects+to+Controls), Technical Note (Microsoft), 1992-1993.
+[^33]: Microsoft Knowledge Base article Q69079, "How to Give a 3-D Effect to Windows Controls".
 
-[^34]: Microsoft Knowledge Base article Q69079, "How to Give a 3-D Effect to Windows Controls".
+[^34]: [**K. Brockschmidt, "A Primer on Designing Custom Controls"**](https://scholar.google.com/scholar?q=K.+Brockschmidt,+A+Primer+on+Designing+Custom+Controls), _Microsoft Systems Journal_ 7(2), March 1992.
 
-[^35]: [**K. Brockschmidt, "A Primer on Designing Custom Controls"**](https://scholar.google.com/scholar?q=K.+Brockschmidt,+A+Primer+on+Designing+Custom+Controls), _Microsoft Systems Journal_ 7(2), March 1992.
+[^35]: [**K. P. Welch, "Extending the Windows 3.0 Interface with Installable Custom Controls"**](https://scholar.google.com/scholar?q=K.+P.+Welch,+Extending+the+Windows+3.0+Interface+with+Installable+Custom+Controls), _Microsoft Systems Journal_ 5(4), July 1990.
 
-[^36]: [**K. P. Welch, "Extending the Windows 3.0 Interface with Installable Custom Controls"**](https://scholar.google.com/scholar?q=K.+P.+Welch,+Extending+the+Windows+3.0+Interface+with+Installable+Custom+Controls), _Microsoft Systems Journal_ 5(4), July 1990.
+[^36]: [**Kyle Marsh, "Implementing a Status Bar"**](https://scholar.google.com/scholar?q=Kyle+Marsh,+Implementing+a+Status+Bar), Technical Note (Microsoft), April 2, 1992.
 
-[^37]: [**Kyle Marsh, "Implementing a Status Bar"**](https://scholar.google.com/scholar?q=Kyle+Marsh,+Implementing+a+Status+Bar), Technical Note (Microsoft), April 2, 1992.
+[^37]: [**Kyle Marsh, "Creating a Toolbar"**](https://scholar.google.com/scholar?q=Kyle+Marsh,+Creating+a+Toolbar), Technical Note (Microsoft), December 31, 1992.
 
-[^38]: [**Kyle Marsh, "Creating a Toolbar"**](https://scholar.google.com/scholar?q=Kyle+Marsh,+Creating+a+Toolbar), Technical Note (Microsoft), December 31, 1992.
+[^38]: The "Visual Design Guide" that came with Microsoft Visual Basic 3.0 Professional Edition.
 
-[^39]: The "Visual Design Guide" that came with Microsoft Visual Basic 3.0 Professional Edition.
+[^39]: [**"Tip 53: Adding Three-Dimensional Effects to Visual Basic Controls"**](https://scholar.google.com/scholar?q=Tip+53+Adding+Three-Dimensional+Effects+to+Visual+Basic+Controls), Visual Basic Tips, April 10, 1995.
 
-[^40]: [**"Tip 53: Adding Three-Dimensional Effects to Visual Basic Controls"**](https://scholar.google.com/scholar?q=Tip+53+Adding+Three-Dimensional+Effects+to+Visual+Basic+Controls), Visual Basic Tips, April 10, 1995.
+[^40]: _Common User Access: Basic Interface Design Guide_ and _Common User Access: Advanced Interface Design Guide_, which apply to Windows version 3.0 and Presentation Manager.
 
-[^41]: _Common User Access: Basic Interface Design Guide_ and _Common User Access: Advanced Interface Design Guide_, which apply to Windows version 3.0 and Presentation Manager.
+[^41]: Shiz Kobara, _Visual Design with OSF/Motif_, Addison-Wesley, 1991.
 
-[^42]: Shiz Kobara, _Visual Design with OSF/Motif_, Addison-Wesley, 1991.
+[^42]: _OSF/Motif Style Guide_ (releases 1.1, 1.2, and 2.0), and _OSF/Motif Widget Writer's Guide_.
 
-[^43]: _OSF/Motif Style Guide_ (releases 1.1, 1.2, and 2.0), and _OSF/Motif Widget Writer's Guide_.
+[^43]: Microsoft Corp., _The Windows Interface: An Application Design Guide_, Microsoft Press, 1992.  ISBN 1-55615-384-8.  This guide applies to Windows version 3.1.
 
-[^44]: _The Windows Interface: An Application Design Guide_, which applies to Windows version 3.1.
+[^44]: _Motif Reference Manual_ (Volume Six B) and _XView Reference Manual_ (Volume Seven B), from the X Window System series published by O'Reilly & Associates.
 
-[^45]: _Motif Reference Manual_ (Volume Six B) and _XView Reference Manual_ (Volume Seven B), from the X Window System series published by O'Reilly & Associates.
+[^45]: _Macintosh Human Interface Guidelines_, 1992 ([**https://doi.org/10.5555/573097**](https://doi.org/10.5555/573097)); Addison-Wesley, 1995 (ISBN 0-201-62216-5).
 
-[^46]: _Macintosh Human Interface Guidelines_, 1992. [**https://doi.org/10.5555/573097**](https://doi.org/10.5555/573097)
+[^46]: _Mac OS 8 Human Interface Guidelines_ (addendum to _Macintosh User Interface Guidelines_), Sep. 2, 1997.
 
-[^47]: _Mac OS 8 Human Interface Guidelines_ (addendum to _Macintosh User Interface Guidelines_), Sep. 2, 1997.
+[^47]: [**"Color, Windows and 7.0"**](https://scholar.google.com/scholar?q=Color,+Windows+and+7.0), Apple Technical Note TB33, Oct. 1, 1992.
 
-[^48]: [**"Color, Windows and 7.0"**](https://scholar.google.com/scholar?q=Color,+Windows+and+7.0), Apple Technical Note TB33, Oct. 1, 1992.
+[^48]: [**E. Voas, "Appearance: Not Just Another Pretty Interface"**](https://scholar.google.com/scholar?q=E.+Voas,+Appearance+Not+Just+Another+Pretty+Interface), _develop_ (Apple), June 1997.
 
-[^49]: [**E. Voas, "Appearance: Not Just Another Pretty Interface"**](https://scholar.google.com/scholar?q=E.+Voas,+Appearance+Not+Just+Another+Pretty+Interface), _develop_ (Apple), June 1997.
+[^49]: [**J. Osborne, D. Thomas, "Working in the Third Dimension"**](https://scholar.google.com/scholar?q=J.+Osborne,+D.+Thomas,+Working+in+the+Third+Dimension), _develop_ (Apple), September 1993, describes the authors' suggestions for the three-dimensional appearance of buttons and certain other interface elements compatible with System 7 of the Macintosh Operating System.
 
-[^50]: [**J. Osborne, D. Thomas, "Working in the Third Dimension"**](https://scholar.google.com/scholar?q=J.+Osborne,+D.+Thomas,+Working+in+the+Third+Dimension), _develop_ (Apple), September 1993, describes the authors' suggestions for the three-dimensional appearance of buttons and certain other interface elements compatible with System 7 of the Macintosh Operating System.
+[^50]: Commodore-Amiga, Inc., _Amiga User Interface Style Guide_, Addison-Wesley, 1991. Suggested to me by a Reddit community.
 
-[^51]: Commodore-Amiga, Inc., _Amiga User Interface Style Guide_, Addison-Wesley, 1991. Suggested to me by a Reddit community.
+[^51]: C. Petzold, _Programming Windows: The Microsoft Guide to Writing Applications for Windows 3_, Microsoft Press, 1990.
 
-[^52]: C. Petzold, _Programming Windows: The Microsoft Guide to Writing Applications for Windows 3_, Microsoft Press, 1990.
+[^52]: NeXT Computer Inc., _NeXTSTEP User Interface Guidelines_, Addison-Wesley, 1992. ISBN 0-201-63250-0.
 
 [^53]: The resulting color may vary slightly from the one calculated by the Motif toolkit, because of rounding errors committed by that toolkit.

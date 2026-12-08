@@ -3670,9 +3670,17 @@ def getpngwidthheight(f):
     ff.close()
     return [width, height]
 
+def _tiledHtml(imagedata):
+    dataurl = "data:image/png;base64," + str(base64.b64encode(imagedata), "utf-8")
+    return bytes(
+        "<!DOCTYPE html><html><head></head>"
+        + "<body style='background-image:url("+dataurl+")'></body></html>",
+        "utf-8",
+    )
+
 def _tiledSvg(imagedata, width, height, screenwidth, screenheight):
     dataurl = "data:image/png;base64," + str(base64.b64encode(imagedata), "utf-8")
-    svgbytes = bytes(
+    return bytes(
         "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'>"
         + (
             "<pattern patternUnits='userSpaceOnUse' id='pattern' width='%d' height='%d'>"
@@ -3686,20 +3694,8 @@ def _tiledSvg(imagedata, width, height, screenwidth, screenheight):
         + "</svg>",
         "utf-8",
     )
-    return svgbytes
 
-def tiledSvgFromImage(
-    image, width, height, alpha=False, screenwidth=1920, screenheight=1080
-):
-    return _tiledSvg(
-        pngbytes(image, width, height, alpha=alpha),
-        width,
-        height,
-        screenwidth,
-        screenheight,
-    )
-
-def tiledSvgFromFile(pngFile, screenwidth=1920, screenheight=1080):
+def _imageDataFromFile(pngFile):
     ff = open(pngFile, "rb")
     hdr = ff.read(8)
     existingdata = hdr
@@ -3719,6 +3715,32 @@ def tiledSvgFromFile(pngFile, screenwidth=1920, screenheight=1080):
         raise ValueError("not a valid PNG")
     imagedata = existingdata + ff.read()
     ff.close()
+    return [imagedata,width,height]
+
+def tiledHtmlFromImage(
+    image, width, height, alpha=False
+):
+    return _tiledHtml(
+        pngbytes(image, width, height, alpha=alpha)
+    )
+
+def tiledHtmlFromFile(pngFile):
+    imagedata,_,_=_imageDataFromFile(pngFile)
+    return _tiledHtml(imagedata)
+
+def tiledSvgFromImage(
+    image, width, height, alpha=False, screenwidth=1920, screenheight=1080
+):
+    return _tiledSvg(
+        pngbytes(image, width, height, alpha=alpha),
+        width,
+        height,
+        screenwidth,
+        screenheight,
+    )
+
+def tiledSvgFromFile(pngFile, screenwidth=1920, screenheight=1080):
+    imagedata,width,height=_imageDataFromFile(pngFile)
     return _tiledSvg(imagedata, width, height, screenwidth, screenheight)
 
 def imageToSvg(image, width, height, alpha=False):

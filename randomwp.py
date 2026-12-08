@@ -526,9 +526,9 @@ def _randomwallpaper1ex(palette=None, variant=1):
     w = random.randint(96, 256)
     h = random.randint(96, 256)
     columns = (
-        2 if (variant == 2 or variant == 3) else random.choice([1, 1, 1, 2, 3, 4, 5])
+        2 if (variant == 2 or variant == 3) else random.choice([1, 1, 1,1,1,2,2,3, 4, 5])
     )
-    rows = 2 if (variant == 2 or variant == 3) else random.choice([1, 1, 1, 2, 3, 4, 5])
+    rows = 2 if (variant == 2 or variant == 3) else random.choice([1, 1, 1,1,1,2,2,3, 4, 5])
     w = w // columns
     h = h // rows
     w = max(32, w - w % 8)

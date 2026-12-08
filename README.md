@@ -1,8 +1,10 @@
 # Classic Tiled Wallpaper Challenge
 
+![**Examples of classic tiled wallpapers**](https://peteroupc.github.io/classic-wallpaper/index.png)
+
 This repository is intended to hold open-source wallpaper graphics and source code for the following challenge.
 
-Given that desktop backgrounds today tend to cover the full computer screen, to employ thousands of colors, and to have a high-definition resolution (1920 &times; 1080 or larger), rendering tileable backgrounds with limited colors and pixel size ever harder to find, I make the following challenge.
+Given that desktop backgrounds today tend to cover the full computer screen, to employ thousands of colors, and to have a high-definition resolution (1920 &times; 1080 or larger), rendering tileable backgrounds with limited colors and image sizes ever harder to find, I make the following challenge.
 
 <a id=The_Challenge></a>
 
@@ -10,7 +12,7 @@ Given that desktop backgrounds today tend to cover the full computer screen, to 
 
 Create a tileable desktop wallpaper graphic [^1] meeting the following requirements.
 
-- The graphic is an image (also known as a _raster image_, a rectangular array of pixels) with one of the color palettes given in "[**Color Palettes for Classic-Style Graphics Projects**](https://peteroupc.github.io/classic-wallpaper/docs/palettes.html)" and one of the pixel dimensions given later.
+- The graphic is an image (also known as a _raster image_, a rectangular array of pixels) with one of the color palettes given in "[**Color Palettes for Classic-Style Graphics Projects**](https://peteroupc.github.io/classic-wallpaper/docs/palettes.html)" and one of the image dimensions given later. (Such color palettes have no more than 256 colors.)
 - The graphic is preferably abstract, should not employ trademarks, and is suitable for all ages.
 - The graphic does not contain text.  Graphics that contain depictions of people or human faces are not preferred.
 - The graphic should be uncompressed or compressed without loss (so in PNG or BMP format, for example, rather than JPEG format).
@@ -38,11 +40,11 @@ In general, the following are not within the scope of this challenge.
 - Graphics with a single color on all four sides; such graphics are trivially tileable.
 - Graphics that can be tiled in one dimension only, such as those depicting horizontal or vertical borders with an "infinitely" extending background.
 
-<a id=Pixel_Dimensions></a>
+<a id=Image_Dimensions></a>
 
-### Pixel Dimensions
+### Image Dimensions
 
-The pixel dimensions allowed are as follows.
+The following are dimensions, given as width by height in pixels, allowed for images that meet this challenge's criteria:
 
 - Preferred: 8 &times; 8, 16 &times; 16, 32 &times; 32, 64 &times; 64, 64 &times; 32, 32 &times; 64, 96 &times; 96, 128 &times; 128, 256 &times; 256.
 - 32 &times; 32 or 64 &times; 64, where the second, fourth, etc. column is the same as the previous column (each logical pixel is 2 &times; 1).
@@ -54,16 +56,25 @@ The pixel dimensions allowed are as follows.
 
 ## Examples
 
+Images that have a width of up to 256 pixels, have the same height as width, have one of the following palettes, and otherwise satisfy this challenge are examples of classic wallpapers:
+
+1. No more than four unique colors (such as four gray tones).
+2. The 16-color "VGA palette".[^4]
+3. Up to 256 gray tones.
+4. Up to 256 colors consisting of a transition of colors from black to white, another from black to red, and another from red to white.
+
+Palettes 3 and 4 allow for many recoloring and dithering effects; palette 1 allows for cases where the palette's colors can be reassigned by users.  The following table shows specific examples of wallpapers meeting this challenge.  Most of them are found in this repository.
+
 |  Name  | Made by  |  Colors  |  Size  | License/Notes |
   --- | --- | --- | -- | --- |
 | dstripe.png | peteroupc | Black and white | 32 &times; 32 | Unlicense |
-| dzigzag.png | peteroupc | Black and white | 64 &times; 32 | Unlicense [^4] |
+| dzigzag.png | peteroupc | Black and white | 64 &times; 32 | Unlicense [^5] |
 | dzigzagcyan.png | peteroupc | Two colors (cyan and teal) | 64 &times; 32 | Unlicense |
 | truchet2color.png | peteroupc | Black and white | 32 &times; 32 | Unlicense |
 | truchet2colorthick.png | peteroupc | Black and white | 32 &times; 32 | Unlicense |
-| truchet3color.png | peteroupc | Black/gray/white | 32 &times; 32 | Unlicense [^5] |
+| truchet3color.png | peteroupc | Black/gray/white | 32 &times; 32 | Unlicense [^6] |
 | smallslant.png | peteroupc | Four tones | 8 &times; 8 | Unlicense |
-| truchetff5500vga.png | peteroupc | VGA palette [^6] | 32 &times; 32 | Unlicense [^7] |
+| truchetff5500vga.png | peteroupc | VGA palette [^4] | 32 &times; 32 | Unlicense [^7] |
 | boxes.png | peteroupc | VGA palette | 128 &times; 128 | Unlicense |
 | circlec.png | peteroupc | VGA palette | 128 &times; 128 | Unlicense |
 | circlews.png | peteroupc | "Safety palette" | 128 &times; 128 | Unlicense |
@@ -187,11 +198,11 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 
 [^3]: See [**_colourlovers.com_**](https://www.colourlovers.com/patterns) for examples.
 
-[^4]: Can be generated from `dstripe` using the following ImageMagick command: `magick dstripe.png \( +clone -flop \) +append dzigzag.png`.
+[^4]: The 16-color VGA (Video Graphics Array) palette has colors as follows (each color is given as a  red&ndash;green&ndash;blue color with each component ranging from 0 through 255): light gray, that is, (192, 192, 192); or each color component is 0 or 255; or each color component is 0 or 128). <span style='background:rgb(0,0,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(128,0,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,128,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(128,128,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,0,128);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(128,0,128);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,128,128);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(128,128,128);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(192,192,192);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(255,0,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,255,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(255,255,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,0,255);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(255,0,255);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,255,255);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(255,255,255);border:1px black'>&nbsp;&nbsp;&nbsp;</span>.
 
-[^5]: Can be generated from `truchet2color` using the following ImageMagick command: `magick truchet2color.png \( +clone \( +clone \) -append \( +clone \) +append -crop 50%x50%+1+1 \( -size 1x2 gradient:#FFFFFF-#808080 \) -clut \) -compose Multiply -composite truchet3color.png`.  Here, `#FFFFFF` and `#808080` indicate the two colors white and gray, respectively.
+[^5]: Can be generated from `dstripe` using the following ImageMagick command: `magick dstripe.png \( +clone -flop \) +append dzigzag.png`.
 
-[^6]: The 16-color VGA (Video Graphics Array) palette has colors as follows (each color is given as a  red&ndash;green&ndash;blue color with each component ranging from 0 through 255): light gray, that is, (192, 192, 192); or each color component is 0 or 255; or each color component is 0 or 128). <span style='background:rgb(0,0,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(128,0,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,128,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(128,128,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,0,128);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(128,0,128);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,128,128);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(128,128,128);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(192,192,192);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(255,0,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,255,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(255,255,0);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,0,255);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(255,0,255);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(0,255,255);border:1px black'>&nbsp;&nbsp;&nbsp;</span><span style='background:rgb(255,255,255);border:1px black'>&nbsp;&nbsp;&nbsp;</span>.
+[^6]: Can be generated from `truchet2color` using the following ImageMagick command: `magick truchet2color.png \( +clone \( +clone \) -append \( +clone \) +append -crop 50%x50%+1+1 \( -size 1x2 gradient:#FFFFFF-#808080 \) -clut \) -compose Multiply -composite truchet3color.png`.  Here, `#FFFFFF` and `#808080` indicate the two colors white and gray, respectively.
 
 [^7]: Can be generated from `truchet3color` using the following [**ImageMagick**](https://imagemagick.org/) command: `magick truchet3color.png \( +clone -grayscale Rec709Luma \) \( -size 1x256 gradient:#000000-#ff5500 \) -delete 0 -clut  \( -size 1x1 xc:#000000 xc:#808080 xc:#FFFFFF xc:#C0C0C0 xc:#FF0000 xc:#800000 xc:#00FF00 xc:#008000 xc:#0000FF xc:#000080 xc:#FF00FF xc:#800080 xc:#00FFFF xc:#008080 xc:#FFFF00 xc:#808000 +append -write mpr:z +delete \) -dither FloydSteinberg -remap mpr:z truchetff5500vga.png`. This example, which employs a color shift and dither, demonstrates that derivative colored wallpapers with limited colored palettes can easily be generated from black/gray/white wallpapers using non-AI computer programs.
 

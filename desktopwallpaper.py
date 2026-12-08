@@ -8184,6 +8184,30 @@ def _insetbox(x: any, y: any, contour: any):
     y = min(1, max(0, 3 * y / 2 - 1 / 4))
     return contour(x, y)
 
+def _discrete(x: any, y: any, contour: any, divisions: int = 4):
+   # "Discretize" a contour into two levels
+   v=contour(x,y)
+   return ((abs(v)*2*divisions+1)//2)%2 # Return either 0 or 1
+
+def _customfunccontourwrap(x: any, y: any, kind:int=0):
+    # fx should return a number in [-1, 1], and values
+    # at x=0 and x=1 should match
+    match kind:
+      case 0:fx = math.sin(4*x*math.pi)/3 # wave
+      case 1:fx = math.sqrt(x-x**2) # semicircle
+      case 2:
+         xx=(x*2)%1.0
+         fx = min(xx,1-xx) # zigzag
+      case 3:fx = -math.sqrt(x-x**2) # semicircle
+      case 4:
+         xx=(x*2)%1.0
+         fx = -min(xx,1-xx) # zigzag
+      case _:fx = math.sin(4*x*math.pi)/3 # wave
+    dy = fx-(2*y-1)
+    if dy<-1: dy=-2-dy
+    elif dy>1: dy=2-dy
+    return dy
+
 def _randomgradientfillex(width: int, height: int, palette: any, contour: any):
     image = blankimage(width, height)
     grad = randomColorization()
@@ -8198,7 +8222,7 @@ def _randomgradientfillex(width: int, height: int, palette: any, contour: any):
         0,
         width,
         height,
-        jitter=random.randint(0, 1) == 0,
+        jitter=random.randint(0, 2) == 0,
     )
     if palette:
         patternDither(image, width, height, palette)
@@ -8206,38 +8230,41 @@ def _randomgradientfillex(width: int, height: int, palette: any, contour: any):
 
 def _randomcontour(tileable: bool = True, includeWhole: bool = False):
     contours = []
+    # Contour functions take x in [0,1] and y in [0,1].
+    # They return a value in [-1, 1], unless noted.
     r = random.choice([0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5, 4])
+    r2 = random.random(5)
+    customwrap=lambda x,y: _customfunccontourwrap(x,y,r2)
     if tileable:
         # Tileable gradient contours
-        # NOTE: These contours return a value in [-1, 1],
-        # except for _square and _argyle, which returns
-        # a value in [0, 1].
         contours = [
             _horizcontourwrap,
             _vertcontourwrap,
             _diagcontourwrap,
             _reversediagcontourwrap,
+            customwrap,
             _mindiagwrap,
-            _square,
-            lambda x, y: _argyle(x, y, r),
+            lambda x,y: _discrete(x,y,customwrap), # Returns a value in [0,1]
+            _square, # Returns a value in [0,1]
+            lambda x, y: _argyle(x, y, r), # Returns a value in [0,1]
         ]
     else:
         # Not necessarily tileable gradient contours
-        # NOTE: These contours return a value in [-1, 1],
-        # except for _square and _argyle, which returns
-        # a value in [0, 1].
         contours = [
             _horizcontourwrap,
             _vertcontourwrap,
             _diagcontourwrap,
             _reversediagcontourwrap,
+            customwrap,
+            lambda x,y: _customfunccontourwrap(x,y,0),
             _mindiagwrap,
             _horizcontour,
             _vertcontour,
             _diagcontour,
             _reversediagcontour,
-            _square,
-            lambda x, y: _argyle(x, y, r),
+            _square, # Returns a value in [0,1]
+            lambda x,y: _discrete(x,y,customwrap), # Returns a value in [0,1]
+            lambda x, y: _argyle(x, y, r), # Returns a value in [0,1]
         ]
     if includeWhole:
         # _whole returns 1
@@ -8430,6 +8457,8 @@ def _randomboxesimage(
     expandedpal = paletteandhalfhalf(palette) if palette else None
     darkest = palette[_nearest_rgb3(palette, 0, 0, 0)] if palette else []
     image = blankimage(width, height, darkest if palette else [0, 0, 0])
+    r2 = random.random(5)
+    customwrap=lambda x,y: _customfunccontourwrap(x,y,r2)
     contours = [
         _horizcontour,
         _vertcontour,
@@ -8438,6 +8467,7 @@ def _randomboxesimage(
         _horizcontourwrap,
         _vertcontourwrap,
         _diagcontourwrap,
+        customwrap,
         _reversediagcontourwrap,
         _mindiagwrap,
         _square,
