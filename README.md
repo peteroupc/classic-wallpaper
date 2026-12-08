@@ -2,7 +2,7 @@
 
 ![**Examples of classic tiled wallpapers**](https://peteroupc.github.io/classic-wallpaper/index.png)
 
-This repository is intended to hold open-source wallpaper graphics and source code for the following challenge.
+[**This repository**](https://github.com/peteroupc/classic-wallpaper) is intended to hold open-source wallpaper graphics and source code for the following challenge.
 
 Given that desktop backgrounds today tend to cover the full computer screen, to employ thousands of colors, and to have a high-definition resolution (1920 &times; 1080 or larger), rendering tileable backgrounds with limited colors and image sizes ever harder to find, I make the following challenge.
 
