@@ -195,7 +195,10 @@ In general, when user-interface graphics, including icons, cursors, and illustra
     - Before 2003, and even before 1995, each shape of a black-and-white cursor is generally either white with a black outline (approximated with integer coordinates) or vice versa, to make the cursor easy to see over any background.
     - From 1990 to about 2003, dithering is generally used only to simulate a single color, and mostly in cases where the colors available cannot be freely chosen.  Error-diffusion dithering is not used.
 
-> **Note:** After about 2003, user-interface graphics tend to be 8-bpc images (with or without translucent pixels) and are less interesting to discuss here, as 16- and 256-color versions are often made from those images through dithering or similar techniques.
+> **Notes:**
+>
+> 1. After about 2003, user-interface graphics tend to be 8-bpc images (with or without translucent pixels) and are less interesting to discuss here, as 16- and 256-color versions are often made from those images through dithering or similar techniques.
+> 2. Starting about 1998 and through much of the first decade of the 21st century, there are what I call "novelty cursors" with the following design: a 32-bit icon with the drawing style given in this section, and a small cursor shape superimposed on it.  Usually, this small cursor shape is half the size of an ordinary cursor and is either the traditional cursor arrow or a "corner triangle".  Novelty cursors of this kind can be animated, though the cursor shape is left static.  Many novelty cursors have up to 16 unique colors; the more colors a cursor has, the less often it is found.  Generally, novelty cursors have no more than 256 colors, and many of them are limited to the so-called "safety palette".[^54]
 
 In general, from about 1990 to about 1997, user-interface text was drawn in one color only and rarely had smoothed edges; the edges were smoothed only if the display mode can show more than 256 colors at a time.  In fancier ways to show text, a "shadowed" text look was often achieved using multiple shifted renderings of the text in a single color (for example, from one unit upward and leftward to three units downward and rightward) followed by an unshifted rendering in the base color or pattern.[^25]  But new applications should avoid having text in icons, cursors, and other images. An example of shadowed text follows:
 
@@ -362,3 +365,5 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 [^52]: NeXT Computer Inc., _NeXTSTEP User Interface Guidelines_, Addison-Wesley, 1992. ISBN 0-201-63250-0.
 
 [^53]: The resulting color may vary slightly from the one calculated by the Motif toolkit, because of rounding errors committed by that toolkit.
+
+[^54]: The "safety palette", also known as the "Web safe" colors, consists of 216 colors that are uniformly spaced in the red&ndash;green&ndash;blue color cube.  Robert Hess's article "[**The Safety Palette**](https://learn.microsoft.com/en-us/previous-versions/ms976419(v=msdn.10))", 1996, described the advantage that images that use only colors in this palette won't dither when displayed by Web browsers on displays that can show up to 256 colors at once. (See also [**Wikipedia**](http://en.wikipedia.org/wiki/Web_colors). Dithering is the scattering of colors in a limited set to simulate colors outside that set.)

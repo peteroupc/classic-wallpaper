@@ -206,7 +206,7 @@ Data descriptors defined here:<br>
 #&nbsp;shadow&nbsp;is&nbsp;treated&nbsp;as&nbsp;[0,&nbsp;0,&nbsp;0]&nbsp;if&nbsp;None.</span></dd></dl>
  <dl><dt><a name="-blackWhiteFromThreeGrays"><strong>blackWhiteFromThreeGrays</strong></a>(image: list, width: int, height: int)</dt><dd><span class="code">#&nbsp;Input&nbsp;image&nbsp;uses&nbsp;only&nbsp;three&nbsp;colors:&nbsp;(0,0,0)&nbsp;or&nbsp;black,(128,128,128),(255,255,255)&nbsp;or&nbsp;white<br>
 #&nbsp;Turns&nbsp;the&nbsp;image&nbsp;into&nbsp;a&nbsp;black-and-white&nbsp;image,&nbsp;with&nbsp;middle&nbsp;gray&nbsp;dithered.<br>
-#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-blankimage"><strong>blankimage</strong></a>(width: int, height: int, color: any = None, alpha: bool = False)</dt><dd><span class="code">#&nbsp;Creates&nbsp;a&nbsp;blank&nbsp;image&nbsp;with&nbsp;3&nbsp;or&nbsp;4&nbsp;bytes&nbsp;per&nbsp;pixel&nbsp;and&nbsp;the&nbsp;specified&nbsp;width,&nbsp;height,<br>
 #&nbsp;and&nbsp;fill&nbsp;color.<br>
 #<br>
@@ -239,7 +239,7 @@ Data descriptors defined here:<br>
 #<br>
 #&nbsp;Examples:<br>
 #<br>
-#&nbsp;Take&nbsp;two&nbsp;images&nbsp;described&nbsp;in&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False,<br>
+#&nbsp;Take&nbsp;two&nbsp;images&nbsp;described&nbsp;in&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False,<br>
 #&nbsp;call&nbsp;them&nbsp;'img'&nbsp;and&nbsp;'mask',&nbsp;and&nbsp;both&nbsp;images&nbsp;have&nbsp;the&nbsp;same&nbsp;width&nbsp;and&nbsp;height,<br>
 #&nbsp;and&nbsp;'mask'&nbsp;has&nbsp;only&nbsp;black&nbsp;and&nbsp;white&nbsp;pixels&nbsp;((0,0,0)&nbsp;and&nbsp;(255,255,255),&nbsp;respectively).<br>
 #&nbsp;Then&nbsp;the&nbsp;following&nbsp;'darkens'&nbsp;the&nbsp;areas&nbsp;in&nbsp;'img'&nbsp;where&nbsp;'mask'&nbsp;is&nbsp;"black".<br>
@@ -280,7 +280,7 @@ Data descriptors defined here:<br>
     x1: int,
     y1: int,
     wraparound: bool = True
-)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;Draw&nbsp;a&nbsp;wraparound&nbsp;box&nbsp;in&nbsp;a&nbsp;two-color&nbsp;dithered&nbsp;gradient&nbsp;fill&nbsp;on&nbsp;an&nbsp;image.<br>
 #&nbsp;'border'&nbsp;is&nbsp;the&nbsp;color&nbsp;of&nbsp;the&nbsp;1-unit-thick&nbsp;border.&nbsp;Can&nbsp;be&nbsp;None&nbsp;(so<br>
 #&nbsp;that&nbsp;no&nbsp;border&nbsp;is&nbsp;drawn)<br>
@@ -299,7 +299,7 @@ Data descriptors defined here:<br>
     y1: int,
     wraparound: bool = True,
     jitter: bool = False
-)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;Draw&nbsp;a&nbsp;wraparound&nbsp;box&nbsp;in&nbsp;a&nbsp;gradient&nbsp;fill&nbsp;on&nbsp;an&nbsp;image.<br>
 #&nbsp;'border'&nbsp;is&nbsp;the&nbsp;color&nbsp;of&nbsp;the&nbsp;1-unit-thick&nbsp;border.&nbsp;Can&nbsp;be&nbsp;None&nbsp;(so<br>
 #&nbsp;that&nbsp;no&nbsp;border&nbsp;is&nbsp;drawn)<br>
@@ -382,7 +382,7 @@ Data descriptors defined here:<br>
     lightFirst: bool = False
 )</dt><dd><span class="code">#&nbsp;Input&nbsp;image&nbsp;uses&nbsp;only&nbsp;three&nbsp;colors:&nbsp;(0,0,0)&nbsp;or&nbsp;black,(128,128,128),(255,255,255)&nbsp;or&nbsp;white<br>
 #&nbsp;Creates&nbsp;a&nbsp;checkerboard&nbsp;pattern&nbsp;of&nbsp;a&nbsp;"light"&nbsp;version&nbsp;and&nbsp;a&nbsp;"dark"&nbsp;version&nbsp;of&nbsp;the&nbsp;specified&nbsp;image.<br>
-#&nbsp;Input&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;Input&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-checkerboard"><strong>checkerboard</strong></a>(
     upperLeftImage: any,
     otherImage: any,
@@ -423,7 +423,7 @@ Data descriptors defined here:<br>
     wraparound: bool = True,
     alpha: bool = False
 )</dt><dd><span class="code">#&nbsp;Draws&nbsp;a&nbsp;circle&nbsp;that&nbsp;optionally&nbsp;wraps&nbsp;around.<br>
-#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-classiccolors"><strong>classiccolors</strong></a>()</dt><dd><span class="code">#&nbsp;16-color&nbsp;VGA&nbsp;palette<br>
 #&nbsp;Each&nbsp;element&nbsp;in&nbsp;the&nbsp;return&nbsp;value&nbsp;is&nbsp;a&nbsp;color&nbsp;in&nbsp;the&nbsp;form&nbsp;of&nbsp;a&nbsp;3-element&nbsp;list&nbsp;of&nbsp;its&nbsp;red,<br>
 #&nbsp;green,&nbsp;and&nbsp;blue&nbsp;components&nbsp;in&nbsp;that&nbsp;order,&nbsp;where&nbsp;each<br>
@@ -443,7 +443,7 @@ Data descriptors defined here:<br>
  <dl><dt><a name="-colorgradient"><strong>colorgradient</strong></a>(blackColor: any, whiteColor: any, size: int = 256)</dt><dd><span class="code">#&nbsp;Returns&nbsp;a&nbsp;'size'-element&nbsp;color&nbsp;gradient&nbsp;starting&nbsp;at&nbsp;'blackColor'&nbsp;and&nbsp;ending&nbsp;at&nbsp;'whiteColor'.<br>
 #&nbsp;'blackColor'&nbsp;and&nbsp;'whiteColor'&nbsp;are&nbsp;each&nbsp;three-element&nbsp;lists&nbsp;identifying&nbsp;colors.<br>
 #&nbsp;Default&nbsp;for&nbsp;'size'&nbsp;is&nbsp;256.&nbsp;&nbsp;Returns&nbsp;a&nbsp;list&nbsp;consisting&nbsp;of&nbsp;a&nbsp;copy&nbsp;of&nbsp;'blackColor'&nbsp;if&nbsp;'size'&nbsp;is&nbsp;1.</span></dd></dl>
- <dl><dt><a name="-convolveRow"><strong>convolveRow</strong></a>(image: list, width: int, height: int)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+ <dl><dt><a name="-convolveRow"><strong>convolveRow</strong></a>(image: list, width: int, height: int)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-darkmodePattern"><strong>darkmodePattern</strong></a>()</dt><dd><span class="code">#&nbsp;ImageMagick&nbsp;command&nbsp;for&nbsp;setting&nbsp;a&nbsp;gray&nbsp;(128,128,128)&nbsp;foreground&nbsp;pattern&nbsp;on&nbsp;a&nbsp;black&nbsp;(0,0,0)&nbsp;background.</span></dd></dl>
  <dl><dt><a name="-diamondTiled"><strong>diamondTiled</strong></a>(bgcolor: any = None, kind: int = 0)</dt><dd><span class="code">#&nbsp;kind=0:&nbsp;image&nbsp;drawn&nbsp;in&nbsp;middle&nbsp;and&nbsp;padded<br>
 #&nbsp;kind=1:&nbsp;brick&nbsp;drawn&nbsp;at&nbsp;top<br>
@@ -583,7 +583,7 @@ Data descriptors defined here:<br>
     stripesize: any,
     reverse: any,
     fgcolor: any = None
-)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;'stripesize'&nbsp;is&nbsp;in&nbsp;pixels<br>
 #&nbsp;reverse=false:&nbsp;stripe&nbsp;runs&nbsp;from&nbsp;upper&nbsp;left&nbsp;to&nbsp;bottom<br>
 #&nbsp;right&nbsp;assuming&nbsp;the&nbsp;image's&nbsp;first&nbsp;row&nbsp;is&nbsp;the&nbsp;top&nbsp;row<br>
@@ -651,7 +651,7 @@ Data descriptors defined here:<br>
     color2: any,
     paintAtZero: bool = True,
     wraparound: bool = False
-)</dt><dd><span class="code">#&nbsp;'dst'&nbsp;and&nbsp;'mask'&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+)</dt><dd><span class="code">#&nbsp;'dst'&nbsp;and&nbsp;'mask'&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;'wraparound'&nbsp;has&nbsp;the&nbsp;same&nbsp;meaning&nbsp;as&nbsp;in&nbsp;<a href="#-imageblitex">imageblitex</a>();&nbsp;default&nbsp;is&nbsp;False.<br>
 #&nbsp;Each&nbsp;pixel&nbsp;in&nbsp;'mask'&nbsp;must&nbsp;be&nbsp;all&nbsp;zeros&nbsp;("black")&nbsp;or&nbsp;all&nbsp;ones&nbsp;("white").&nbsp;&nbsp;Paints&nbsp;the&nbsp;specified&nbsp;color&nbsp;gradient<br>
 #&nbsp;where&nbsp;the&nbsp;mask&nbsp;is&nbsp;"black"&nbsp;if&nbsp;'paintAtZero'&nbsp;is&nbsp;True&nbsp;(default),&nbsp;or&nbsp;where&nbsp;the&nbsp;mask&nbsp;is&nbsp;"white"&nbsp;otherwise.</span></dd></dl>
@@ -662,7 +662,7 @@ Data descriptors defined here:<br>
     hatchdist: int = 8,
     hatchthick: int = 1,
     fgcolor: any = None
-)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;hatchdist&nbsp;-&nbsp;distance&nbsp;from&nbsp;beginning&nbsp;of&nbsp;one&nbsp;vertical&nbsp;hash&nbsp;line&nbsp;to&nbsp;the<br>
 #&nbsp;beginning&nbsp;of&nbsp;the&nbsp;next,&nbsp;in&nbsp;pixels.<br>
 #&nbsp;hatchthick&nbsp;-&nbsp;thickness&nbsp;in&nbsp;pixels&nbsp;of&nbsp;each&nbsp;vertical&nbsp;hash&nbsp;line.</span></dd></dl>
@@ -673,7 +673,7 @@ Data descriptors defined here:<br>
     hatchdist: int = 8,
     hatchthick: int = 1,
     fgcolor: any = None
-)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;hatchdist&nbsp;-&nbsp;distance&nbsp;from&nbsp;beginning&nbsp;of&nbsp;one&nbsp;horizontal&nbsp;hash&nbsp;line&nbsp;to&nbsp;the<br>
 #&nbsp;beginning&nbsp;of&nbsp;the&nbsp;next,&nbsp;in&nbsp;pixels.<br>
 #&nbsp;hatchthick&nbsp;-&nbsp;thickness&nbsp;in&nbsp;pixels&nbsp;of&nbsp;each&nbsp;horizontal&nbsp;hash&nbsp;line.</span></dd></dl>
@@ -699,7 +699,7 @@ Data descriptors defined here:<br>
     color: any,
     paintAtZero: bool = True,
     wraparound: bool = False
-)</dt><dd><span class="code">#&nbsp;'dst'&nbsp;and&nbsp;'mask'&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+)</dt><dd><span class="code">#&nbsp;'dst'&nbsp;and&nbsp;'mask'&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;'wraparound'&nbsp;has&nbsp;the&nbsp;same&nbsp;meaning&nbsp;as&nbsp;in&nbsp;<a href="#-imageblitex">imageblitex</a>();&nbsp;default&nbsp;is&nbsp;False.<br>
 #&nbsp;Each&nbsp;pixel&nbsp;in&nbsp;'mask'&nbsp;must&nbsp;be&nbsp;all&nbsp;zeros&nbsp;("black")&nbsp;or&nbsp;all&nbsp;ones&nbsp;("white").&nbsp;&nbsp;Paints&nbsp;the&nbsp;specified&nbsp;color<br>
 #&nbsp;where&nbsp;the&nbsp;mask&nbsp;is&nbsp;"black"&nbsp;if&nbsp;'paintAtZero'&nbsp;is&nbsp;True&nbsp;(default),&nbsp;or&nbsp;where&nbsp;the&nbsp;mask&nbsp;is&nbsp;"white"&nbsp;otherwise.<br>
@@ -975,13 +975,13 @@ Data descriptors defined here:<br>
 #&nbsp;of&nbsp;its&nbsp;second&nbsp;half,&nbsp;and...<br>
 #&nbsp;-&nbsp;The&nbsp;image's&nbsp;last&nbsp;column's&nbsp;first&nbsp;half&nbsp;is&nbsp;a&nbsp;mirror<br>
 #&nbsp;of&nbsp;its&nbsp;second&nbsp;half.<br>
-#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-endingRowsAreMirrored"><strong>endingRowsAreMirrored</strong></a>(image: list, width: int, height: int)</dt><dd><span class="code">#&nbsp;Returns&nbsp;True&nbsp;if&nbsp;width&nbsp;or&nbsp;height&nbsp;is&nbsp;0&nbsp;or&nbsp;if:<br>
 #&nbsp;-&nbsp;The&nbsp;image's&nbsp;first&nbsp;row's&nbsp;first&nbsp;half&nbsp;is&nbsp;a&nbsp;mirror<br>
 #&nbsp;of&nbsp;its&nbsp;second&nbsp;half,&nbsp;and...<br>
 #&nbsp;-&nbsp;The&nbsp;image's&nbsp;last&nbsp;row's&nbsp;first&nbsp;half&nbsp;is&nbsp;a&nbsp;mirror<br>
 #&nbsp;of&nbsp;its&nbsp;second&nbsp;half.<br>
-#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-fieldbox"><strong>fieldbox</strong></a>(
     helper: any,
     x0: int,
@@ -1013,16 +1013,16 @@ Data descriptors defined here:<br>
  <dl><dt><a name="-getgrays"><strong>getgrays</strong></a>(palette: any)</dt><dd><span class="code">#&nbsp;Finds&nbsp;the&nbsp;gray&nbsp;tones&nbsp;in&nbsp;the&nbsp;specified&nbsp;color&nbsp;palette&nbsp;and&nbsp;returns<br>
 #&nbsp;a&nbsp;sorted&nbsp;list&nbsp;of&nbsp;them&nbsp;(as&nbsp;a&nbsp;list&nbsp;of&nbsp;integers,&nbsp;not&nbsp;three-element<br>
 #&nbsp;lists).</span></dd></dl>
- <dl><dt><a name="-getpixel"><strong>getpixel</strong></a>(image: list, width: int, height: int, x: any, y: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+ <dl><dt><a name="-getpixel"><strong>getpixel</strong></a>(image: list, width: int, height: int, x: any, y: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;Returns&nbsp;a&nbsp;list&nbsp;describing&nbsp;a&nbsp;color;&nbsp;its&nbsp;elements&nbsp;are&nbsp;the&nbsp;red,&nbsp;green,&nbsp;and&nbsp;blue<br>
 #&nbsp;components,&nbsp;in&nbsp;that&nbsp;order.</span></dd></dl>
  <dl><dt><a name="-getpixelalpha"><strong>getpixelalpha</strong></a>(image: list, width: int, height: int, x: any, y: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=True.<br>
 #&nbsp;Returns&nbsp;a&nbsp;list&nbsp;describing&nbsp;a&nbsp;color;&nbsp;its&nbsp;elements&nbsp;are&nbsp;the&nbsp;red,&nbsp;green,&nbsp;blue,&nbsp;and<br>
 #&nbsp;alpha&nbsp;components,&nbsp;in&nbsp;that&nbsp;order.</span></dd></dl>
- <dl><dt><a name="-getpixelbgr"><strong>getpixelbgr</strong></a>(image: list, width: int, height: int, x: any, y: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+ <dl><dt><a name="-getpixelbgr"><strong>getpixelbgr</strong></a>(image: list, width: int, height: int, x: any, y: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;Returns&nbsp;a&nbsp;list&nbsp;describing&nbsp;a&nbsp;color;&nbsp;its&nbsp;elements&nbsp;are&nbsp;the&nbsp;blue,&nbsp;green,&nbsp;and&nbsp;red<br>
 #&nbsp;components,&nbsp;in&nbsp;that&nbsp;order.</span></dd></dl>
- <dl><dt><a name="-getpixelbgralpha"><strong>getpixelbgralpha</strong></a>(image: list, width: int, height: int, x: any, y: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+ <dl><dt><a name="-getpixelbgralpha"><strong>getpixelbgralpha</strong></a>(image: list, width: int, height: int, x: any, y: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;Returns&nbsp;a&nbsp;list&nbsp;describing&nbsp;a&nbsp;color;&nbsp;its&nbsp;elements&nbsp;are&nbsp;the&nbsp;blue,&nbsp;green,&nbsp;red,&nbsp;and&nbsp;alpha<br>
 #&nbsp;components,&nbsp;in&nbsp;that&nbsp;order.</span></dd></dl>
  <dl><dt><a name="-grayblackshadow"><strong>grayblackshadow</strong></a>(
@@ -1035,10 +1035,10 @@ Data descriptors defined here:<br>
     srcw: any,
     srch: any,
     color: any
-)</dt><dd><span class="code">#&nbsp;'image1'&nbsp;and&nbsp;'image2'&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+)</dt><dd><span class="code">#&nbsp;'image1'&nbsp;and&nbsp;'image2'&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-graychecker"><strong>graychecker</strong></a>(image: list, width: int, height: int, lightFirst: bool = False)</dt><dd><span class="code">#&nbsp;Creates&nbsp;a&nbsp;checkerboard&nbsp;pattern&nbsp;of&nbsp;a&nbsp;"light"&nbsp;version&nbsp;and&nbsp;a&nbsp;"dark"&nbsp;version&nbsp;of&nbsp;the&nbsp;specified&nbsp;image,<br>
 #&nbsp;after&nbsp;converting&nbsp;that&nbsp;image&nbsp;to&nbsp;be&nbsp;limited&nbsp;to&nbsp;gray&nbsp;tones.<br>
-#&nbsp;Input&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;Input&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-graymap"><strong>graymap</strong></a>(
     image: list,
     width: int,
@@ -1412,7 +1412,7 @@ Data descriptors defined here:<br>
     wraparound: bool = True,
     jitter: bool = False
 )</dt><dd><span class="code">#&nbsp;'inputimages'&nbsp;is&nbsp;an&nbsp;array&nbsp;of&nbsp;images,&nbsp;each&nbsp;of&nbsp;which&nbsp;has&nbsp;the&nbsp;same&nbsp;format<br>
-#&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+#&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;'outputimage'&nbsp;likewise&nbsp;has&nbsp;that&nbsp;format.<br>
 #&nbsp;'gradient'&nbsp;and&nbsp;'contour'&nbsp;are&nbsp;as&nbsp;in&nbsp;<a href="#-borderedgradientbox">borderedgradientbox</a>()</span></dd></dl>
  <dl><dt><a name="-imagept"><strong>imagept</strong></a>(
@@ -1514,7 +1514,7 @@ Data descriptors defined here:<br>
 #&nbsp;begins&nbsp;at&nbsp;x0&nbsp;and&nbsp;y0&nbsp;and&nbsp;has&nbsp;width&nbsp;('x1'-'x0')&nbsp;and&nbsp;height&nbsp;('y1'-'y0'),<br>
 #&nbsp;and&nbsp;wraps&nbsp;around&nbsp;the&nbsp;destination&nbsp;if&nbsp;'wraparound'<br>
 #&nbsp;is&nbsp;True.<br>
-#&nbsp;'dstimage'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False;&nbsp;'srcimage',&nbsp;with&nbsp;alpha=True.<br>
+#&nbsp;'dstimage'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False;&nbsp;'srcimage',&nbsp;with&nbsp;alpha=True.<br>
 #&nbsp;If&nbsp;'srcimage'&nbsp;is&nbsp;None,&nbsp;a&nbsp;source&nbsp;image&nbsp;with&nbsp;all&nbsp;zeros&nbsp;and&nbsp;an&nbsp;alpha&nbsp;of&nbsp;0&nbsp;for&nbsp;all&nbsp;pixels&nbsp;is&nbsp;used&nbsp;as&nbsp;the&nbsp;source,&nbsp;even&nbsp;if<br>
 #&nbsp;'alpha'&nbsp;is&nbsp;False.&nbsp;&nbsp;The&nbsp;red,&nbsp;green,&nbsp;and&nbsp;blue&nbsp;components&nbsp;for&nbsp;'srcimage'&nbsp;are&nbsp;assumed&nbsp;to&nbsp;be&nbsp;"nonpremultiplied",&nbsp;that<br>
 #&nbsp;is,&nbsp;not&nbsp;multiplied&nbsp;beforehand&nbsp;by&nbsp;the&nbsp;alpha&nbsp;component&nbsp;divided&nbsp;by&nbsp;255.<br>
@@ -1578,8 +1578,10 @@ Data descriptors defined here:<br>
  <dl><dt><a name="-isgray"><strong>isgray</strong></a>(img: any, width: int, height: int, alpha: bool = False)</dt><dd><span class="code">#&nbsp;Returns&nbsp;whether&nbsp;the&nbsp;image's&nbsp;colors&nbsp;are&nbsp;gray&nbsp;tones&nbsp;only,&nbsp;disregarding&nbsp;the&nbsp;image's&nbsp;alpha&nbsp;channel.<br>
 #&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;the&nbsp;specified&nbsp;value&nbsp;of&nbsp;'alpha'.<br>
 #&nbsp;The&nbsp;default&nbsp;value&nbsp;for&nbsp;'alpha'&nbsp;is&nbsp;False</span></dd></dl>
+ <dl><dt><a name="-isopaque"><strong>isopaque</strong></a>(img: any, width: int, height: int)</dt><dd><span class="code">#&nbsp;Returns&nbsp;whether&nbsp;a&nbsp;four-channel&nbsp;RGB&nbsp;image&nbsp;is&nbsp;totally&nbsp;opaque.<br>
+#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;'alpha=True'</span></dd></dl>
  <dl><dt><a name="-lightdarkchecker"><strong>lightdarkchecker</strong></a>(image: list, width: int, height: int, lightFirst: bool = False)</dt><dd><span class="code">#&nbsp;Creates&nbsp;a&nbsp;checkerboard&nbsp;pattern&nbsp;of&nbsp;a&nbsp;"light"&nbsp;version&nbsp;and&nbsp;a&nbsp;"dark"&nbsp;version&nbsp;of&nbsp;the&nbsp;specified&nbsp;image.<br>
-#&nbsp;Input&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;Input&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-lightmodePattern"><strong>lightmodePattern</strong></a>()</dt><dd><span class="code">#&nbsp;ImageMagick&nbsp;command&nbsp;for&nbsp;setting&nbsp;a&nbsp;light&nbsp;gray&nbsp;(192,192,192)&nbsp;foreground&nbsp;pattern&nbsp;on&nbsp;a&nbsp;white&nbsp;(255,255,255)&nbsp;background.</span></dd></dl>
  <dl><dt><a name="-linedraw"><strong>linedraw</strong></a>(
     image: list,
@@ -1649,15 +1651,15 @@ Data descriptors defined here:<br>
  <dl><dt><a name="-noalpha"><strong>noalpha</strong></a>(image: list, width: int, height: int)</dt><dd><span class="code">#&nbsp;Converts&nbsp;an&nbsp;image&nbsp;with&nbsp;an&nbsp;alpha&nbsp;channel&nbsp;to&nbsp;an&nbsp;image&nbsp;without&nbsp;an&nbsp;alpha&nbsp;channel&nbsp;by<br>
 #&nbsp;removing&nbsp;that&nbsp;alpha&nbsp;channel.<br>
 #&nbsp;The&nbsp;input&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=True.<br>
-#&nbsp;The&nbsp;output&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
- <dl><dt><a name="-noiseimage"><strong>noiseimage</strong></a>(width: int = 64, height: int = 64)</dt><dd><span class="code">#&nbsp;Returns&nbsp;an&nbsp;image&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;The&nbsp;output&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
+ <dl><dt><a name="-noiseimage"><strong>noiseimage</strong></a>(width: int = 64, height: int = 64)</dt><dd><span class="code">#&nbsp;Returns&nbsp;an&nbsp;image&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-noiseimage2"><strong>noiseimage2</strong></a>(
     width: int = 64,
     height: int = 64,
     bgcolor: any = None,
     noisecolor: any = None
 )</dt><dd><span class="code">#&nbsp;Alternate&nbsp;way&nbsp;to&nbsp;generate&nbsp;an&nbsp;image&nbsp;of&nbsp;noise.<br>
-#&nbsp;Returns&nbsp;an&nbsp;image&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+#&nbsp;Returns&nbsp;an&nbsp;image&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;If&nbsp;'bgcolor'&nbsp;is&nbsp;None&nbsp;or&nbsp;not&nbsp;given,&nbsp;it&nbsp;becomes&nbsp;(255,255,255).<br>
 #&nbsp;If&nbsp;'noisecolor'&nbsp;is&nbsp;None&nbsp;or&nbsp;not&nbsp;given,&nbsp;it&nbsp;becomes&nbsp;(0,0,0).</span></dd></dl>
  <dl><dt><a name="-outeredge"><strong>outeredge</strong></a>(
@@ -1673,7 +1675,7 @@ Data descriptors defined here:<br>
 )</dt><dd><span class="code">#&nbsp;Draws&nbsp;a&nbsp;border&nbsp;on&nbsp;the&nbsp;outer&nbsp;edge&nbsp;of&nbsp;a&nbsp;shape&nbsp;defined&nbsp;by&nbsp;a&nbsp;mask&nbsp;image,<br>
 #&nbsp;each&nbsp;of&nbsp;whose&nbsp;pixels&nbsp;is&nbsp;all&nbsp;zeros&nbsp;or&nbsp;all&nbsp;one-bits&nbsp;(equal&nbsp;to&nbsp;255&nbsp;in&nbsp;this&nbsp;case).<br>
 #&nbsp;The&nbsp;area&nbsp;of&nbsp;the&nbsp;shape&nbsp;is&nbsp;defined&nbsp;by&nbsp;the&nbsp;all-zero&nbsp;pixels.<br>
-#&nbsp;'mask'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+#&nbsp;'mask'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;'color'&nbsp;is&nbsp;the&nbsp;color&nbsp;of&nbsp;the&nbsp;border.</span></dd></dl>
  <dl><dt><a name="-outlineimage"><strong>outlineimage</strong></a>(
     image: list,
@@ -1869,7 +1871,7 @@ Data descriptors defined here:<br>
     palette: list = None
 )</dt><dd><span class="code">#&nbsp;Input&nbsp;image&nbsp;uses&nbsp;only&nbsp;three&nbsp;colors:&nbsp;(0,0,0)&nbsp;or&nbsp;black,(128,128,128),(255,255,255)&nbsp;or&nbsp;white<br>
 #&nbsp;Default&nbsp;for&nbsp;palette&nbsp;is&nbsp;VGA&nbsp;palette&nbsp;(<a href="#-classiccolors">classiccolors</a>())<br>
-#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-randomRotated"><strong>randomRotated</strong></a>(image: list, width: int, height: int, alpha: bool = False)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;the<br>
 #&nbsp;specified&nbsp;value&nbsp;of&nbsp;'alpha'&nbsp;(default&nbsp;value&nbsp;for&nbsp;'alpha'&nbsp;is&nbsp;False).</span></dd></dl>
  <dl><dt><a name="-randomTruchetTiles"><strong>randomTruchetTiles</strong></a>(
@@ -1878,18 +1880,18 @@ Data descriptors defined here:<br>
     height: int,
     columns: any,
     rows: any
-)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-randombackgroundimage"><strong>randombackgroundimage</strong></a>(
     w: int,
     h: int,
     palette: list = None,
     tileable: bool = True
-)</dt><dd><span class="code">#&nbsp;Image&nbsp;returned&nbsp;by&nbsp;this&nbsp;method&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
- <dl><dt><a name="-randombordertile"><strong>randombordertile</strong></a>(ret: any, w: int, h: int, palette: list = None)</dt><dd><span class="code">#&nbsp;Image&nbsp;'ret'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+)</dt><dd><span class="code">#&nbsp;Image&nbsp;returned&nbsp;by&nbsp;this&nbsp;method&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
+ <dl><dt><a name="-randombordertile"><strong>randombordertile</strong></a>(ret: any, w: int, h: int, palette: list = None)</dt><dd><span class="code">#&nbsp;Image&nbsp;'ret'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-randomcheckimage"><strong>randomcheckimage</strong></a>(w: int, h: int, palette: list = None, tileable: bool = True)</dt><dd><span class="code">#&nbsp;Generates&nbsp;a&nbsp;random&nbsp;checkerboard&nbsp;pattern&nbsp;image&nbsp;(using&nbsp;the&nbsp;specified&nbsp;palette,&nbsp;if&nbsp;any)<br>
-#&nbsp;Image&nbsp;returned&nbsp;by&nbsp;this&nbsp;method&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
- <dl><dt><a name="-randomhatchimage"><strong>randomhatchimage</strong></a>(w: int, h: int, palette: list = None, tileable: bool = True)</dt><dd><span class="code">#&nbsp;Image&nbsp;returned&nbsp;by&nbsp;this&nbsp;method&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
- <dl><dt><a name="-randommaybemonochrome"><strong>randommaybemonochrome</strong></a>(image: list, width: int, height: int, vga: bool = False)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;Image&nbsp;returned&nbsp;by&nbsp;this&nbsp;method&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
+ <dl><dt><a name="-randomhatchimage"><strong>randomhatchimage</strong></a>(w: int, h: int, palette: list = None, tileable: bool = True)</dt><dd><span class="code">#&nbsp;Image&nbsp;returned&nbsp;by&nbsp;this&nbsp;method&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
+ <dl><dt><a name="-randommaybemonochrome"><strong>randommaybemonochrome</strong></a>(image: list, width: int, height: int, vga: bool = False)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-randommixedimage"><strong>randommixedimage</strong></a>(width: int, height: int, palette: any, tileable: bool = True)</dt></dl>
  <dl><dt><a name="-randomtiles"><strong>randomtiles</strong></a>(
     columns: any,
@@ -1937,13 +1939,13 @@ Data descriptors defined here:<br>
     lower: any,
     topdom: bool = True
 )</dt></dl>
- <dl><dt><a name="-setpixel"><strong>setpixel</strong></a>(image: list, width: int, height: int, x: any, y: any, c: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+ <dl><dt><a name="-setpixel"><strong>setpixel</strong></a>(image: list, width: int, height: int, x: any, y: any, c: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;'c'&nbsp;is&nbsp;a&nbsp;list&nbsp;describing&nbsp;a&nbsp;color;&nbsp;its&nbsp;elements&nbsp;are&nbsp;the&nbsp;red,&nbsp;green,&nbsp;and&nbsp;blue<br>
 #&nbsp;components,&nbsp;in&nbsp;that&nbsp;order.</span></dd></dl>
  <dl><dt><a name="-setpixelalpha"><strong>setpixelalpha</strong></a>(image: list, width: int, height: int, x: any, y: any, c: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=True.<br>
 #&nbsp;'c'&nbsp;is&nbsp;a&nbsp;list&nbsp;describing&nbsp;a&nbsp;color;&nbsp;its&nbsp;elements&nbsp;are&nbsp;the&nbsp;red,&nbsp;green,&nbsp;blue,&nbsp;and<br>
 #&nbsp;alpha&nbsp;components,&nbsp;in&nbsp;that&nbsp;order.</span></dd></dl>
- <dl><dt><a name="-setpixelbgr"><strong>setpixelbgr</strong></a>(image: list, width: int, height: int, x: any, y: any, c: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+ <dl><dt><a name="-setpixelbgr"><strong>setpixelbgr</strong></a>(image: list, width: int, height: int, x: any, y: any, c: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;'c'&nbsp;is&nbsp;a&nbsp;list&nbsp;describing&nbsp;a&nbsp;color;&nbsp;its&nbsp;elements&nbsp;are&nbsp;the&nbsp;blue,&nbsp;green,&nbsp;and<br>
 #&nbsp;red&nbsp;components,&nbsp;in&nbsp;that&nbsp;order.</span></dd></dl>
  <dl><dt><a name="-setpixelbgralpha"><strong>setpixelbgralpha</strong></a>(image: list, width: int, height: int, x: any, y: any, c: any)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=True.<br>
@@ -1965,7 +1967,7 @@ Data descriptors defined here:<br>
     shifty: int = 1,
     wraparound: bool = False
 )</dt><dd><span class="code">#&nbsp;Draws&nbsp;a&nbsp;mask&nbsp;pattern&nbsp;with&nbsp;a&nbsp;"shaded"&nbsp;and&nbsp;shifted&nbsp;mask&nbsp;pattern&nbsp;above&nbsp;it.<br>
-#&nbsp;'image'&nbsp;and&nbsp;'mask'&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+#&nbsp;'image'&nbsp;and&nbsp;'mask'&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;'mask'&nbsp;should&nbsp;be&nbsp;limited&nbsp;to&nbsp;"black"&nbsp;pixels&nbsp;(0,0,0)&nbsp;and&nbsp;"white"&nbsp;pixels&nbsp;(255,255,255).<br>
 #&nbsp;'shiftx'&nbsp;is&nbsp;the&nbsp;X&nbsp;shift&nbsp;of&nbsp;the&nbsp;shaded&nbsp;shape&nbsp;(can&nbsp;be&nbsp;positive,&nbsp;negative,&nbsp;or&nbsp;zero);<br>
 #&nbsp;'shifty'&nbsp;is&nbsp;the&nbsp;Y&nbsp;shift&nbsp;of&nbsp;the&nbsp;shaded&nbsp;shape&nbsp;(can&nbsp;be&nbsp;positive,&nbsp;negative,&nbsp;or&nbsp;zero).<br>
@@ -1996,7 +1998,7 @@ Data descriptors defined here:<br>
     expo: int = 1
 )</dt><dd><span class="code">#&nbsp;Returns&nbsp;an&nbsp;image&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with<br>
 #&nbsp;the&nbsp;specified&nbsp;value&nbsp;of&nbsp;'alpha'&nbsp;(the&nbsp;default&nbsp;value&nbsp;for&nbsp;'alpha'&nbsp;is&nbsp;False).</span></dd></dl>
- <dl><dt><a name="-simpleargyle2"><strong>simpleargyle2</strong></a>(fgcolor: any, bgcolor: any, linecolor: any, w: int, h: int)</dt><dd><span class="code">#&nbsp;Returns&nbsp;an&nbsp;image&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+ <dl><dt><a name="-simpleargyle2"><strong>simpleargyle2</strong></a>(fgcolor: any, bgcolor: any, linecolor: any, w: int, h: int)</dt><dd><span class="code">#&nbsp;Returns&nbsp;an&nbsp;image&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-simplebox"><strong>simplebox</strong></a>(
     image: list,
     width: int,
@@ -2021,13 +2023,13 @@ Data descriptors defined here:<br>
     sw: int = 12,
     sh: int = 24
 )</dt><dd><span class="code">#&nbsp;Draw&nbsp;a&nbsp;slider&nbsp;thumb&nbsp;with&nbsp;a&nbsp;three-dimensional&nbsp;look.<br>
-#&nbsp;'dst'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;'dst'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-solid"><strong>solid</strong></a>(bg: any = [192, 192, 192])</dt><dd><span class="code">#&nbsp;ImageMagick&nbsp;command&nbsp;for&nbsp;clearing&nbsp;an&nbsp;image&nbsp;with&nbsp;a&nbsp;single&nbsp;color.</span></dd></dl>
  <dl><dt><a name="-splitmask"><strong>splitmask</strong></a>(image: list, width: int, height: int)</dt><dd><span class="code">#&nbsp;Splits&nbsp;a&nbsp;4-byte-per-pixel&nbsp;image&nbsp;(four&nbsp;elements&nbsp;per&nbsp;pixel)&nbsp;into&nbsp;an<br>
 #&nbsp;opaque&nbsp;color&nbsp;image&nbsp;and&nbsp;a&nbsp;monochrome&nbsp;alpha&nbsp;matte&nbsp;((255,255,255)&nbsp;means&nbsp;transparent,&nbsp;(0,0,0)&nbsp;means&nbsp;opaque),&nbsp;in&nbsp;that&nbsp;order.<br>
 #&nbsp;The&nbsp;parameter&nbsp;'image'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=True.<br>
 #&nbsp;Returns&nbsp;a&nbsp;list&nbsp;of&nbsp;two&nbsp;elements,&nbsp;the&nbsp;color&nbsp;image&nbsp;and&nbsp;the&nbsp;alpha&nbsp;matte,&nbsp;both<br>
-#&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+#&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-statusfieldbox"><strong>statusfieldbox</strong></a>(
     helper: any,
     x0: int,
@@ -2047,7 +2049,7 @@ Data descriptors defined here:<br>
     spacing: int = 3,
     hatchsize: int = 1
 )</dt><dd><span class="code">#&nbsp;Creates&nbsp;a&nbsp;brush&nbsp;pattern&nbsp;(also&nbsp;known&nbsp;as&nbsp;a&nbsp;stipple)&nbsp;with&nbsp;width&nbsp;2&nbsp;and&nbsp;height&nbsp;equal&nbsp;to&nbsp;'spacing'*2.<br>
-#&nbsp;The&nbsp;image&nbsp;returned&nbsp;by&nbsp;this&nbsp;method&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+#&nbsp;The&nbsp;image&nbsp;returned&nbsp;by&nbsp;this&nbsp;method&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;Each&nbsp;color&nbsp;occurs&nbsp;equally&nbsp;in&nbsp;the&nbsp;image.<br>
 #&nbsp;Designed&nbsp;for&nbsp;drawing&nbsp;filled,&nbsp;unstroked,&nbsp;opaque&nbsp;vector&nbsp;paths,<br>
 #&nbsp;generally&nbsp;vector&nbsp;paths&nbsp;of&nbsp;an&nbsp;abstract&nbsp;design&nbsp;or&nbsp;symbol.<br>
@@ -2057,7 +2059,7 @@ Data descriptors defined here:<br>
  <dl><dt><a name="-styledbrush2"><strong>styledbrush2</strong></a>(color1: any, color2: any, color3: any)</dt><dd><span class="code">#&nbsp;Creates&nbsp;a&nbsp;brush&nbsp;pattern&nbsp;(also&nbsp;known&nbsp;as&nbsp;a&nbsp;stipple)&nbsp;with&nbsp;width&nbsp;2&nbsp;and&nbsp;height&nbsp;8.<br>
 #&nbsp;color1&nbsp;occurs&nbsp;on&nbsp;1/2&nbsp;the&nbsp;brush&nbsp;pattern;&nbsp;the&nbsp;other<br>
 #&nbsp;colors&nbsp;on&nbsp;1/4&nbsp;each.<br>
-#&nbsp;The&nbsp;image&nbsp;returned&nbsp;by&nbsp;this&nbsp;method&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+#&nbsp;The&nbsp;image&nbsp;returned&nbsp;by&nbsp;this&nbsp;method&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;Designed&nbsp;for&nbsp;drawing&nbsp;filled,&nbsp;unstroked,&nbsp;opaque&nbsp;vector&nbsp;paths,<br>
 #&nbsp;generally&nbsp;vector&nbsp;paths&nbsp;of&nbsp;an&nbsp;abstract&nbsp;design&nbsp;or&nbsp;symbol.</span></dd></dl>
  <dl><dt><a name="-svgimagepattern"><strong>svgimagepattern</strong></a>(
@@ -2068,7 +2070,7 @@ Data descriptors defined here:<br>
     transcolor: any = None,
     originX: int = 0,
     originY: int = 0
-)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+)</dt><dd><span class="code">#&nbsp;Image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-threedee"><strong>threedee</strong></a>(
     helper: any,
     x0: int,
@@ -2084,7 +2086,7 @@ Data descriptors defined here:<br>
 #&nbsp;inner&nbsp;edge&nbsp;of&nbsp;a&nbsp;shape&nbsp;defined&nbsp;by&nbsp;a&nbsp;mask&nbsp;image,<br>
 #&nbsp;each&nbsp;of&nbsp;whose&nbsp;pixels&nbsp;is&nbsp;all&nbsp;zeros&nbsp;or&nbsp;all&nbsp;one-bits&nbsp;(equal&nbsp;to&nbsp;255&nbsp;in&nbsp;this&nbsp;case).<br>
 #&nbsp;The&nbsp;area&nbsp;of&nbsp;the&nbsp;shape&nbsp;is&nbsp;defined&nbsp;by&nbsp;the&nbsp;all-zero&nbsp;pixels.<br>
-#&nbsp;'mask'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+#&nbsp;'mask'&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;'fillColor'&nbsp;is&nbsp;the&nbsp;fill&nbsp;color,&nbsp;if&nbsp;any;&nbsp;can&nbsp;be&nbsp;None,&nbsp;and&nbsp;default&nbsp;is&nbsp;None,&nbsp;indicating<br>
 #&nbsp;no&nbsp;fill&nbsp;color.<br>
 #&nbsp;'traceInnerCorners'&nbsp;means&nbsp;whether&nbsp;the&nbsp;inner&nbsp;corners&nbsp;of&nbsp;a&nbsp;mask's&nbsp;outline&nbsp;are&nbsp;filled&nbsp;in<br>
@@ -2161,7 +2163,7 @@ Data descriptors defined here:<br>
 #&nbsp;the&nbsp;specified&nbsp;value&nbsp;of&nbsp;'alpha'&nbsp;(the&nbsp;default&nbsp;value&nbsp;for&nbsp;'alpha'&nbsp;is&nbsp;False).</span></dd></dl>
  <dl><dt><a name="-toalpha"><strong>toalpha</strong></a>(image: list, width: int, height: int)</dt><dd><span class="code">#&nbsp;Converts&nbsp;an&nbsp;image&nbsp;without&nbsp;an&nbsp;alpha&nbsp;channel&nbsp;to&nbsp;an&nbsp;image&nbsp;with&nbsp;an&nbsp;alpha&nbsp;channel&nbsp;by<br>
 #&nbsp;setting&nbsp;the&nbsp;alpha&nbsp;value&nbsp;of&nbsp;every&nbsp;pixel&nbsp;in&nbsp;the&nbsp;output&nbsp;to&nbsp;255.<br>
-#&nbsp;The&nbsp;input&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+#&nbsp;The&nbsp;input&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;The&nbsp;output&nbsp;image&nbsp;has&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=True.</span></dd></dl>
  <dl><dt><a name="-tograyditherstyle"><strong>tograyditherstyle</strong></a>(
     image: list,
@@ -2196,7 +2198,7 @@ Data descriptors defined here:<br>
     th: any,
     t: any,
     fuzziness: any = 0.25
-)</dt><dd><span class="code">#&nbsp;'image1'&nbsp;and&nbsp;'image2'&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.</span></dd></dl>
+)</dt><dd><span class="code">#&nbsp;'image1'&nbsp;and&nbsp;'image2'&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.</span></dd></dl>
  <dl><dt><a name="-twobyonestretch"><strong>twobyonestretch</strong></a>(image: list, w: int, h: int, alpha: bool = False)</dt><dd><span class="code">#&nbsp;Generates&nbsp;an&nbsp;image&nbsp;with&nbsp;a&nbsp;horizontal&nbsp;doubling&nbsp;of&nbsp;pixels.<br>
 #&nbsp;The&nbsp;returned&nbsp;image&nbsp;has&nbsp;width&nbsp;2*'w'&nbsp;and&nbsp;height&nbsp;2*'h'.<br>
 #&nbsp;Images&nbsp;have&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;the<br>
@@ -2382,7 +2384,7 @@ Data descriptors defined here:<br>
     minnoise: int = 0,
     maxnoise: int = 255
 )</dt><dd><span class="code">#&nbsp;Generate&nbsp;an&nbsp;image&nbsp;of&nbsp;white&nbsp;noise.&nbsp;&nbsp;The&nbsp;noise&nbsp;image&nbsp;will&nbsp;have&nbsp;only&nbsp;gray&nbsp;tones.<br>
-#&nbsp;Returns&nbsp;an&nbsp;image&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha:bool=False.<br>
+#&nbsp;Returns&nbsp;an&nbsp;image&nbsp;with&nbsp;the&nbsp;same&nbsp;format&nbsp;returned&nbsp;by&nbsp;the&nbsp;<a href="#-blankimage">blankimage</a>()&nbsp;method&nbsp;with&nbsp;alpha=False.<br>
 #&nbsp;'minnoise'&nbsp;and&nbsp;'maxnoise'&nbsp;&nbsp;must&nbsp;be&nbsp;0&nbsp;or&nbsp;greater,&nbsp;and&nbsp;255&nbsp;or&nbsp;less,&nbsp;and&nbsp;'minnoise'&nbsp;must&nbsp;be&nbsp;less<br>
 #&nbsp;than&nbsp;or&nbsp;equal&nbsp;to&nbsp;'maxnoise'.<br>
 #&nbsp;Example&nbsp;with&nbsp;a&nbsp;mostly-light-gray&nbsp;noise&nbsp;image:<br>

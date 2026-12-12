@@ -2041,7 +2041,7 @@ def _porterduff16bitalpha(
 # begins at x0 and y0 and has width ('x1'-'x0') and height ('y1'-'y0'),
 # and wraps around the destination if 'wraparound'
 # is True.
-# 'dstimage' has the same format returned by the blankimage() method with alpha:bool=False; 'srcimage', with alpha=True.
+# 'dstimage' has the same format returned by the blankimage() method with alpha=False; 'srcimage', with alpha=True.
 # If 'srcimage' is None, a source image with all zeros and an alpha of 0 for all pixels is used as the source, even if
 # 'alpha' is False.  The red, green, and blue components for 'srcimage' are assumed to be "nonpremultiplied", that
 # is, not multiplied beforehand by the alpha component divided by 255.
@@ -3162,6 +3162,17 @@ def isgray(img: any, width: int, height: int, alpha: bool = False):
         pos += px
     return True
 
+# Returns whether a four-channel RGB image is totally opaque.
+# Image has the same format returned by the blankimage() method with 'alpha=True'
+def isopaque(img: any, width: int, height: int):
+    px = 4
+    pos = 0
+    for i in range(width * height):
+        if img[pos] != 255:
+            return False
+        pos += px
+    return True
+
 # Image has the same format returned by the blankimage() method with the specified value of 'alpha'.
 # The default value for 'alpha' is False
 def shadowedborderedbox(
@@ -3197,7 +3208,7 @@ def shadowedborderedbox(
     )
 
 # Creates a brush pattern (also known as a stipple) with width 2 and height equal to 'spacing'*2.
-# The image returned by this method has the same format returned by the blankimage() method with alpha:bool=False.
+# The image returned by this method has the same format returned by the blankimage() method with alpha=False.
 # Each color occurs equally in the image.
 # Designed for drawing filled, unstroked, opaque vector paths,
 # generally vector paths of an abstract design or symbol.
@@ -3225,14 +3236,14 @@ def styledbrush1(
 # Creates a brush pattern (also known as a stipple) with width 2 and height 8.
 # color1 occurs on 1/2 the brush pattern; the other
 # colors on 1/4 each.
-# The image returned by this method has the same format returned by the blankimage() method with alpha:bool=False.
+# The image returned by this method has the same format returned by the blankimage() method with alpha=False.
 # Designed for drawing filled, unstroked, opaque vector paths,
 # generally vector paths of an abstract design or symbol.
 def styledbrush2(color1: any, color2: any, color3: any):
     return styledbrush1(color1, color2, color3, spacing=4, hatchsize=2)
 
 # 'inputimages' is an array of images, each of which has the same format
-# returned by the blankimage() method with alpha:bool=False.
+# returned by the blankimage() method with alpha=False.
 # 'outputimage' likewise has that format.
 # 'gradient' and 'contour' are as in borderedgradientbox()
 def imagegradientbox(
@@ -3300,7 +3311,7 @@ def imagegradientbox(
             outputimage[pos + 1] = color[1]
             outputimage[pos + 2] = color[2]
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 # Draw a wraparound box in a gradient fill on an image.
 # 'border' is the color of the 1-unit-thick border. Can be None (so
 # that no border is drawn)
@@ -3367,7 +3378,7 @@ def borderedgradientbox(
                 image[yp + xp * 3 + 1] = color[1]
                 image[yp + xp * 3 + 2] = color[2]
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 # Draw a wraparound box in a two-color dithered gradient fill on an image.
 # 'border' is the color of the 1-unit-thick border. Can be None (so
 # that no border is drawn)
@@ -3456,7 +3467,7 @@ def alphaToTwoLevel(image: list, width: int, height: int, dither: bool = False):
 # opaque color image and a monochrome alpha matte ((255,255,255) means transparent, (0,0,0) means opaque), in that order.
 # The parameter 'image' has the same format returned by the blankimage() method with alpha=True.
 # Returns a list of two elements, the color image and the alpha matte, both
-# with the same format returned by the blankimage() method with alpha:bool=False.
+# with the same format returned by the blankimage() method with alpha=False.
 def splitmask(image: list, width: int, height: int):
     if width * height * 4 != len(image):
         raise ValueError
@@ -3629,7 +3640,7 @@ def interlace(image: list, width: int, height: int, alpha: bool = False):
 #
 # Examples:
 #
-# Take two images described in the blankimage() method with alpha:bool=False,
+# Take two images described in the blankimage() method with alpha=False,
 # call them 'img' and 'mask', and both images have the same width and height,
 # and 'mask' has only black and white pixels ((0,0,0) and (255,255,255), respectively).
 # Then the following 'darkens' the areas in 'img' where 'mask' is "black".
@@ -3835,7 +3846,7 @@ def doubleargyleimage(
     img2 = argyle(fg2Image, bgImage, w, h, shiftImageBg=True, alpha=alpha)
     return checkerboardtile(img1, img2, w, h, alpha=alpha)
 
-# Returns an image with the same format returned by the blankimage() method with alpha:bool=False.
+# Returns an image with the same format returned by the blankimage() method with alpha=False.
 def simpleargyle2(fgcolor: any, bgcolor: any, linecolor: any, w: int, h: int):
     fg = blankimage(w, h, fgcolor)
     bg = blankimage(w, h, bgcolor)
@@ -3864,7 +3875,7 @@ def _nearest_rgb3(pal: any, r: any, g: any, b: any):
 def _nearest_rgb(pal: any, rgb: any):
     return _nearest_rgb3(pal, rgb[0], rgb[1], rgb[2])
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 # hatchdist - distance from beginning of one vertical hash line to the
 # beginning of the next, in pixels.
 # hatchthick - thickness in pixels of each vertical hash line.
@@ -3896,7 +3907,7 @@ def drawhatchcolumns(
         )
         pos += hatchdist
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 # hatchdist - distance from beginning of one horizontal hash line to the
 # beginning of the next, in pixels.
 # hatchthick - thickness in pixels of each horizontal hash line.
@@ -3928,7 +3939,7 @@ def drawhatchrows(
         )
         pos += hatchdist
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 # 'stripesize' is in pixels
 # reverse=false: stripe runs from upper left to bottom
 # right assuming the image's first row is the top row
@@ -4260,7 +4271,7 @@ def graymap(
 
 # Converts an image without an alpha channel to an image with an alpha channel by
 # setting the alpha value of every pixel in the output to 255.
-# The input image has the same format returned by the blankimage() method with alpha:bool=False.
+# The input image has the same format returned by the blankimage() method with alpha=False.
 # The output image has the same format returned by the blankimage() method with alpha=True.
 def toalpha(image: list, width: int, height: int):
     if width * height * 3 != len(image):
@@ -4280,7 +4291,7 @@ def toalpha(image: list, width: int, height: int):
 # Converts an image with an alpha channel to an image without an alpha channel by
 # removing that alpha channel.
 # The input image has the same format returned by the blankimage() method with alpha=True.
-# The output image has the same format returned by the blankimage() method with alpha:bool=False.
+# The output image has the same format returned by the blankimage() method with alpha=False.
 def noalpha(image: list, width: int, height: int):
     if width * height * 4 != len(image):
         raise ValueError(
@@ -4297,28 +4308,28 @@ def noalpha(image: list, width: int, height: int):
         pos += 3
     return ret
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 # Returns a list describing a color; its elements are the red, green, and blue
 # components, in that order.
 def getpixel(image: list, width: int, height: int, x: any, y: any):
     pos = (y * width + x) * 3
     return image[pos : pos + 3]
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 # Returns a list describing a color; its elements are the blue, green, and red
 # components, in that order.
 def getpixelbgr(image: list, width: int, height: int, x: any, y: any):
     r = getpixel(image, width, height, x, y)
     return [r[2], r[1], r[0]]
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 # Returns a list describing a color; its elements are the blue, green, red, and alpha
 # components, in that order.
 def getpixelbgralpha(image: list, width: int, height: int, x: any, y: any):
     r = getpixelalpha(image, width, height, x, y)
     return [r[2], r[1], r[0], r[3]]
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 # 'c' is a list describing a color; its elements are the red, green, and blue
 # components, in that order.
 def setpixel(image: list, width: int, height: int, x: any, y: any, c: any):
@@ -4327,7 +4338,7 @@ def setpixel(image: list, width: int, height: int, x: any, y: any, c: any):
     image[pos + 1] = c[1]
     image[pos + 2] = c[2]
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 # 'c' is a list describing a color; its elements are the blue, green, and
 # red components, in that order.
 def setpixelbgr(image: list, width: int, height: int, x: any, y: any, c: any):
@@ -4363,7 +4374,7 @@ def setpixelbgralpha(image: list, width: int, height: int, x: any, y: any, c: an
     image[pos + 2] = c[0]
     image[pos + 3] = c[3]
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 def convolveRow(image: list, width: int, height: int):
     pos = 0
     for y in range(height):
@@ -4882,7 +4893,7 @@ def uicolorgradient2(btnface: list = None):
         darkShadowColor=[0, 0, 0],
     )
 
-# Returns an image with the same format returned by the blankimage() method with alpha:bool=False.
+# Returns an image with the same format returned by the blankimage() method with alpha=False.
 def noiseimage(width: int = 64, height: int = 64):
     # Generate an image of noise
     if width <= 0 or int(width) != width:
@@ -4902,7 +4913,7 @@ def noiseimage(width: int = 64, height: int = 64):
     return [px for row in image for px in row]
 
 # Generate an image of white noise.  The noise image will have only gray tones.
-# Returns an image with the same format returned by the blankimage() method with alpha:bool=False.
+# Returns an image with the same format returned by the blankimage() method with alpha=False.
 # 'minnoise' and 'maxnoise'  must be 0 or greater, and 255 or less, and 'minnoise' must be less
 # than or equal to 'maxnoise'.
 # Example with a mostly-light-gray noise image:
@@ -4928,7 +4939,7 @@ def whitenoiseimage(
     return [px for row in image for px in row]
 
 # Alternate way to generate an image of noise.
-# Returns an image with the same format returned by the blankimage() method with alpha:bool=False.
+# Returns an image with the same format returned by the blankimage() method with alpha=False.
 # If 'bgcolor' is None or not given, it becomes (255,255,255).
 # If 'noisecolor' is None or not given, it becomes (0,0,0).
 def noiseimage2(
@@ -4954,7 +4965,7 @@ def noiseimage2(
     return [px for row in image for px in row]
 
 # Draws a circle that optionally wraps around.
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 def circledraw(
     image: list,
     width: int,
@@ -5372,7 +5383,7 @@ def roundedborder(
         )
         i += 2
 
-# 'dst' and 'mask' have the same format returned by the blankimage() method with alpha:bool=False.
+# 'dst' and 'mask' have the same format returned by the blankimage() method with alpha=False.
 # 'wraparound' has the same meaning as in imageblitex(); default is False.
 # Each pixel in 'mask' must be all zeros ("black") or all ones ("white").  Paints the specified color gradient
 # where the mask is "black" if 'paintAtZero' is True (default), or where the mask is "white" otherwise.
@@ -5425,7 +5436,7 @@ def drawgradientmask(
             wraparound=wraparound,
         )
 
-# 'dst' and 'mask' have the same format returned by the blankimage() method with alpha:bool=False.
+# 'dst' and 'mask' have the same format returned by the blankimage() method with alpha=False.
 # 'wraparound' has the same meaning as in imageblitex(); default is False.
 # Each pixel in 'mask' must be all zeros ("black") or all ones ("white").  Paints the specified color
 # where the mask is "black" if 'paintAtZero' is True (default), or where the mask is "white" otherwise.
@@ -5486,7 +5497,7 @@ def drawmask(
         wraparound=wraparound,
     )
 
-# 'image1' and 'image2' have the same format returned by the blankimage() method with alpha:bool=False.
+# 'image1' and 'image2' have the same format returned by the blankimage() method with alpha=False.
 def transition(
     image1: any,
     image2: any,
@@ -5574,7 +5585,7 @@ def _on_mask(
 # inner edge of a shape defined by a mask image,
 # each of whose pixels is all zeros or all one-bits (equal to 255 in this case).
 # The area of the shape is defined by the all-zero pixels.
-# 'mask' has the same format returned by the blankimage() method with alpha:bool=False.
+# 'mask' has the same format returned by the blankimage() method with alpha=False.
 # 'fillColor' is the fill color, if any; can be None, and default is None, indicating
 # no fill color.
 # 'traceInnerCorners' means whether the inner corners of a mask's outline are filled in
@@ -5765,7 +5776,7 @@ def threedee(
 # Draws a border on the outer edge of a shape defined by a mask image,
 # each of whose pixels is all zeros or all one-bits (equal to 255 in this case).
 # The area of the shape is defined by the all-zero pixels.
-# 'mask' has the same format returned by the blankimage() method with alpha:bool=False.
+# 'mask' has the same format returned by the blankimage() method with alpha=False.
 # 'color' is the color of the border.
 def outeredge(
     helper: any,
@@ -5830,7 +5841,7 @@ def outeredge(
         frontmask = backmask
         backmask = maskbuffer1 if i % 2 == 0 else maskbuffer2
 
-# 'image1' and 'image2' have the same format returned by the blankimage() method with alpha:bool=False.
+# 'image1' and 'image2' have the same format returned by the blankimage() method with alpha=False.
 def grayblackshadow(
     dst: any,
     dstw: any,
@@ -6374,7 +6385,7 @@ def imagereverseroworder(image: list, width: int, height: int, alpha: bool = Fal
 # of its second half, and...
 # - The image's last column's first half is a mirror
 # of its second half.
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 def endingColumnsAreMirrored(image: list, width: int, height: int):
     if width < 0 or height < 0:
         raise ValueError
@@ -6404,7 +6415,7 @@ def endingColumnsAreMirrored(image: list, width: int, height: int):
 # of its second half, and...
 # - The image's last row's first half is a mirror
 # of its second half.
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 def endingRowsAreMirrored(image: list, width: int, height: int):
     if width < 0 or height < 0:
         raise ValueError
@@ -6428,7 +6439,7 @@ def endingRowsAreMirrored(image: list, width: int, height: int):
             return False
     return True
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 def randomTruchetTiles(image: list, width: int, height: int, columns: any, rows: any):
     # "Truchet" means Sébastien Truchet
     if endingRowsAreMirrored(image, width, height):
@@ -6689,7 +6700,7 @@ def maketileable(image: list, width: int, height: int, alpha: bool = False):
 # "lower outer part", an "upper inner part", a "lower inner part", and a "middle part".
 # Each of these five parts can be colored separately or filled with a pattern.
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 def svgimagepattern(
     idstr: any,
     image: list,
@@ -7980,7 +7991,7 @@ def draw16button(
         return [x0 + edge + 2, y0 + edge + 2, x1 - edge - 2, y1 - edge - 2, btn]
 
 # Draws a mask pattern with a "shaded" and shifted mask pattern above it.
-# 'image' and 'mask' have the same format returned by the blankimage() method with alpha:bool=False.
+# 'image' and 'mask' have the same format returned by the blankimage() method with alpha=False.
 # 'mask' should be limited to "black" pixels (0,0,0) and "white" pixels (255,255,255).
 # 'shiftx' is the X shift of the shaded shape (can be positive, negative, or zero);
 # 'shifty' is the Y shift of the shaded shape (can be positive, negative, or zero).
@@ -8084,7 +8095,7 @@ def shadeabove(
     )
 
 # Draw a slider thumb with a three-dimensional look.
-# 'dst' has the same format returned by the blankimage() method with alpha:bool=False.
+# 'dst' has the same format returned by the blankimage() method with alpha=False.
 def slider3d(
     dst: any,
     dstwidth: any,
@@ -8233,7 +8244,7 @@ def _randomcontour(tileable: bool = True, includeWhole: bool = False):
     # Contour functions take x in [0,1] and y in [0,1].
     # They return a value in [-1, 1], unless noted.
     r = random.choice([0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5, 4])
-    r2 = random.random(5)
+    r2 = random.randint(0,4)
     customwrap=lambda x,y: _customfunccontourwrap(x,y,r2)
     if tileable:
         # Tileable gradient contours
@@ -8293,7 +8304,7 @@ def _colorizeInPlaceFromFourGrays(image: list, width: int, height: int):
     gcolors = _gradient([[0, black], [128, color0], [192, color1], [255, white]])
     return graymap(image, width, height, gcolors)
 
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 def randommaybemonochrome(image: list, width: int, height: int, vga: bool = False):
     r = random.randint(0, 99)
     black = [0, 0, 0]
@@ -8401,7 +8412,7 @@ def _randombackground(w: int, h: int, palette: any, tileable: bool = True):
         )
         return image
 
-# Image returned by this method has the same format returned by the blankimage() method with alpha:bool=False.
+# Image returned by this method has the same format returned by the blankimage() method with alpha=False.
 def randomhatchimage(w: int, h: int, palette: list = None, tileable: bool = True):
     # Generates a random hatch image (using the specified palette, if any)
     expandedpal = paletteandhalfhalf(palette) if palette else []
@@ -8457,7 +8468,7 @@ def _randomboxesimage(
     expandedpal = paletteandhalfhalf(palette) if palette else None
     darkest = palette[_nearest_rgb3(palette, 0, 0, 0)] if palette else []
     image = blankimage(width, height, darkest if palette else [0, 0, 0])
-    r2 = random.random(5)
+    r2 = random.randint(0,4)
     customwrap=lambda x,y: _customfunccontourwrap(x,y,r2)
     contours = [
         _horizcontour,
@@ -8736,7 +8747,7 @@ def _hatchoverlay(image: list, width: int, height: int, hatchColor: any, rows: i
         )
 
 # Generates a random checkerboard pattern image (using the specified palette, if any)
-# Image returned by this method has the same format returned by the blankimage() method with alpha:bool=False.
+# Image returned by this method has the same format returned by the blankimage() method with alpha=False.
 def randomcheckimage(w: int, h: int, palette: list = None, tileable: bool = True):
     if w % 2 == 0 and h % 2 == 0 and random.randint(0, 99) < 20:
         otherImage = _randombackground(w // 2, h // 2, palette, tileable=tileable)
@@ -8836,7 +8847,7 @@ def _tryrandomnondark(palette: list = None):
     # Fallback
     return None if palette else [random.randint(64, 255) for i in range(3)]
 
-# Image 'ret' has the same format returned by the blankimage() method with alpha:bool=False.
+# Image 'ret' has the same format returned by the blankimage() method with alpha=False.
 def randombordertile(ret: any, w: int, h: int, palette: list = None):
     if random.randint(0, 8) < 7:
         ret2 = blankimage(w, h, [192, 192, 192])
@@ -8869,7 +8880,7 @@ def randombordertile(ret: any, w: int, h: int, palette: list = None):
         if palette:
             patternDither(ret, w, h, palette)
 
-# Image returned by this method has the same format returned by the blankimage() method with alpha:bool=False.
+# Image returned by this method has the same format returned by the blankimage() method with alpha=False.
 def randombackgroundimage(w: int, h: int, palette: list = None, tileable: bool = True):
     r = random.randint(0, 6)
     bordertile = random.randint(0, 5) == 0
@@ -8912,7 +8923,7 @@ def randombackgroundimage(w: int, h: int, palette: list = None, tileable: bool =
     return ret
 
 # Creates a checkerboard pattern of a "light" version and a "dark" version of the specified image.
-# Input image has the same format returned by the blankimage() method with alpha:bool=False.
+# Input image has the same format returned by the blankimage() method with alpha=False.
 def lightdarkchecker(image: list, width: int, height: int, lightFirst: bool = False):
     # darker image
     image1 = [i * 192 // 255 for i in image]
@@ -8925,7 +8936,7 @@ def lightdarkchecker(image: list, width: int, height: int, lightFirst: bool = Fa
 
 # Creates a checkerboard pattern of a "light" version and a "dark" version of the specified image,
 # after converting that image to be limited to gray tones.
-# Input image has the same format returned by the blankimage() method with alpha:bool=False.
+# Input image has the same format returned by the blankimage() method with alpha=False.
 def graychecker(image: list, width: int, height: int, lightFirst: bool = False):
     # darker image
     colors = [[i * 192 // 255, i * 192 // 255, i * 192 // 255] for i in range(256)]
@@ -8943,7 +8954,7 @@ def graychecker(image: list, width: int, height: int, lightFirst: bool = False):
 
 # Input image uses only three colors: (0,0,0) or black,(128,128,128),(255,255,255) or white
 # Creates a checkerboard pattern of a "light" version and a "dark" version of the specified image.
-# Input image has the same format returned by the blankimage() method with alpha:bool=False.
+# Input image has the same format returned by the blankimage() method with alpha=False.
 def checkerFromThreeGrays(
     image: list, width: int, height: int, lightFirst: bool = False
 ):
@@ -8965,7 +8976,7 @@ def checkerFromThreeGrays(
 
 # Input image uses only three colors: (0,0,0) or black,(128,128,128),(255,255,255) or white
 # Turns the image into a black-and-white image, with middle gray dithered.
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 def blackWhiteFromThreeGrays(image: list, width: int, height: int):
     image = [x for x in image]
     dithertograyimage(image, width, height, [0, 255])
@@ -8973,7 +8984,7 @@ def blackWhiteFromThreeGrays(image: list, width: int, height: int):
 
 # Input image uses only three colors: (0,0,0) or black,(128,128,128),(255,255,255) or white
 # Default for palette is VGA palette (classiccolors())
-# Image has the same format returned by the blankimage() method with alpha:bool=False.
+# Image has the same format returned by the blankimage() method with alpha=False.
 def randomPalettedFromThreeGrays(
     image: list, width: int, height: int, palette: list = None
 ):
