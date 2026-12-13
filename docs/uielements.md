@@ -198,19 +198,19 @@ In general, when user-interface graphics, including icons, cursors, and illustra
 > **Notes:**
 >
 > 1. After about 2003, user-interface graphics tend to be 8-bpc images (with or without translucent pixels) and are less interesting to discuss here, as 16- and 256-color versions are often made from those images through dithering or similar techniques.
-> 2. Starting about 1998 and through much of the first decade of the 21st century, there are what I call "novelty cursors" with the following design: a 32-bit icon with the drawing style given in this section, and a small cursor shape superimposed on it.  Usually, this small cursor shape is half the size of an ordinary cursor and is either the traditional cursor arrow or a "corner triangle".  Novelty cursors of this kind can be animated, though the cursor shape is left static.  Many novelty cursors have up to 16 unique colors; the more colors a cursor has, the less often it is found.  Generally, novelty cursors have no more than 256 colors, and many of them are limited to the so-called "safety palette".[^54]
+> 2. Starting about 1998 and through much of the first decade of the 21st century, there are what I call "novelty cursors" with the following design: a 32-bit icon with the drawing style given in this section, and a small cursor shape superimposed on it.  Usually, this small cursor shape is half the size of an ordinary cursor and is either the traditional cursor arrow or a "corner triangle".  Novelty cursors of this kind can be animated, though the cursor shape is left static.  Many novelty cursors have up to 16 unique colors; the more colors a cursor has, the less often it is found.  Generally, novelty cursors have no more than 256 colors, and many of them are limited to the so-called "safety palette".[^25]
 
-In general, from about 1990 to about 1997, user-interface text was drawn in one color only and rarely had smoothed edges; the edges were smoothed only if the display mode can show more than 256 colors at a time.  In fancier ways to show text, a "shadowed" text look was often achieved using multiple shifted renderings of the text in a single color (for example, from one unit upward and leftward to three units downward and rightward) followed by an unshifted rendering in the base color or pattern.[^25]  But new applications should avoid having text in icons, cursors, and other images. An example of shadowed text follows:
+In general, from about 1990 to about 1997, user-interface text was drawn in one color only and rarely had smoothed edges; the edges were smoothed only if the display mode can show more than 256 colors at a time.  In fancier ways to show text, a "shadowed" text look was often achieved using multiple shifted renderings of the text in a single color (for example, from one unit upward and leftward to three units downward and rightward) followed by an unshifted rendering in the base color or pattern.[^26]  But new applications should avoid having text in icons, cursors, and other images. An example of shadowed text follows:
 
 ![**The word "Sample" in blue, shadowed above by gray and below by black.**](shadowed.png)
 
-New user-interface graphics with limited colors ought to be designed as vector graphics from the start, even if they are meant to resemble the drawing style given in this section when in their original size.[^26]  Existing images that function like icons should be [**converted to vector graphics**](https://peteroupc.github.io/classic-wallpaper/docs/pixeltovector.html) if they are simple enough.
+New user-interface graphics with limited colors ought to be designed as vector graphics from the start, even if they are meant to resemble the drawing style given in this section when in their original size.[^27]  Existing images that function like icons should be [**converted to vector graphics**](https://peteroupc.github.io/classic-wallpaper/docs/pixeltovector.html) if they are simple enough.
 
 <a id=Animations></a>
 
 ## Animations
 
-Although Windows 95 and later versions have an _animation control_ for displaying silent movie files (in this case, files in the audio-video-interleaved format) that are limited to 256 colors, this control appears to be rarely used.  For animations made of images, alternatives to movie files include storing those images as separate image files or arranging them in a row or column of a single image file (in either case with transparent pixels marked with a color not present in the animation's frames). [^27]  The source code file [**_desktopwallpaper.py_**](https://github.com/peteroupc/classic-wallpaper/blob/main/desktopwallpaper.py) has a method, named `writeavi`, to write movie files.
+Although Windows 95 and later versions have an _animation control_ for displaying silent movie files (in this case, files in the audio-video-interleaved format) that are limited to 256 colors, this control appears to be rarely used.  For animations made of images, alternatives to movie files include storing those images as separate image files or arranging them in a row or column of a single image file (in either case with transparent pixels marked with a color not present in the animation's frames). [^28]  The source code file [**_desktopwallpaper.py_**](https://github.com/peteroupc/classic-wallpaper/blob/main/desktopwallpaper.py) has a method, named `writeavi`, to write movie files.
 
 <a id=Flexible_User_Interface_Graphics></a>
 
@@ -222,7 +222,7 @@ For a high degree of flexibility, new graphical user interface systems should al
 - Having certain shapes in vector graphics be filled with system colors, the values of which are user-defined (such as a button face color or button highlight color), and drawing lines and curves in such graphics with system colors.
 - Designing user-interface elements as images or vector graphics whose colors are limited to black, white, and mixtures of black and white (grays), where the system replaces each such color in the image or graphic with the corresponding color in a color gradient involving one or more system colors.
 - Drawing the same icon, cursor, or graphic&mdash;
-    - in multiple variations in size (width, height, or both), each with a different level of detail (where the system is expected to use a shrinking of the smallest available graphic that's larger than the requested size, if the requested size is not available), even in the case of [**vector graphics**](https://www.haiku-os.org/docs/userguide/en/applications/icon-o-matic.html) [^28], and
+    - in multiple variations in size (width, height, or both), each with a different level of detail (where the system is expected to use a shrinking of the smallest available graphic that's larger than the requested size, if the requested size is not available), even in the case of [**vector graphics**](https://www.haiku-os.org/docs/userguide/en/applications/icon-o-matic.html) [^29], and
     - with a different maximum number of unique colors (such as 2, 8, 16, 256, or 2<sup>24</sup> colors).
 - Animation of icons and cursors.
 
@@ -232,14 +232,14 @@ Given a graphic with multiple variations (such as in size, colors, or being a ve
 
 ## Relevant Works
 
-There are many books and other works that discuss design matters on traditional user interfaces.[^29] [^9] [^30] [^31] [^32] [^33] [^34] [^35] [^36] [^37] [^38] [^39] [^40] [^41] [^42] [^43] [^44] [^45] [^46] [^47] [^48] [^49] [^16] [^50] [^51] [^52]
+There are many books and other works that discuss design matters on traditional user interfaces.[^30] [^9] [^31] [^32] [^33] [^34] [^35] [^36] [^37] [^38] [^39] [^40] [^41] [^42] [^43] [^44] [^45] [^46] [^47] [^48] [^49] [^50] [^16] [^51] [^52] [^53]
 
 <a id=Worthy_Mentions></a>
 
 ## Worthy Mentions
 
 - The `QLCDNumber` interface element, from the Qt framework, displays a number in a form resembling seven-segment displays.  The number's digits are vector graphics, not images, and `QLCDNumber` supports a drawing mode where the upper and left-hand outlines are drawn in a lighter color than the lower and right-hand outlines.
-- The [**Motif interface toolkit**](https://github.com/fjardon/motif) generates four kinds of system colors from a background color: a selection color, a foreground (text) color (which is either black or white), an upper shadow color, and a lower shadow color (generally darker than the upper shadow color), using an algorithm like the following that depends on the background color. [^53]
+- The [**Motif interface toolkit**](https://github.com/fjardon/motif) generates four kinds of system colors from a background color: a selection color, a foreground (text) color (which is either black or white), an upper shadow color, and a lower shadow color (generally darker than the upper shadow color), using an algorithm like the following that depends on the background color. [^54]
 
     1. First, calculate the background color's "brightness".  If _r_, _g_, and _b_ are the color's red, green, and blue components, and each component is from 0 through 1, the "brightness" is $(3/4)\times ((r+g+b)/3) + (1/4)\times(0.3\times r+0.59\times g+0.11\times b)$.
     2. Next, the foreground color is found.  This color is "black" (0,0,0) if the brightness is greater than a foreground threshold (0.7 by default); otherwise the color is "white" (1,1,1).
@@ -308,62 +308,62 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 
 [^24]: A notable exception is found in Windows 98's 256-color folder icons.
 
-[^25]: For example, see the discussion on buttons in the _ RIPscrip Graphics Protocol Specification_ developed by the now-defunct TeleGrafix (for example, version 1.54 from July 1993). This specification was designed for building graphical user interfaces for online bulletin board systems under the EGA display mode.  Besides RIPscrip, though, many videotex systems (information exchange systems involving a video screen) in the 1980s and early 1990s did not support displaying images or line drawings in addition to text; an exception is CSA T500-1983/ANSI X3.110-1983, the North American Presentation Layer Protocol Syntax (for an overview see the series of articles titled "NAPLPS: A New Standard for Text and Graphics" in _BYTE_, February 1983, March 1983, April 1983, and May 1983).
+[^25]: The "safety palette", also known as the "Web safe" colors, consists of 216 colors that are uniformly spaced in the red&ndash;green&ndash;blue color cube.  Robert Hess's article "[**The Safety Palette**](https://learn.microsoft.com/en-us/previous-versions/ms976419(v=msdn.10))", 1996, described the advantage that images that use only colors in this palette won't dither when displayed by Web browsers on displays that can show up to 256 colors at once. (See also [**Wikipedia**](http://en.wikipedia.org/wiki/Web_colors). Dithering is the scattering of colors in a limited set to simulate colors outside that set.)
 
-[^26]: I am reminded of the way textures were created for the modern game _QUOD_ by "Daivuk": they were stored as editing commands such as bevels, sunken areas, and tiling.
+[^26]: For example, see the discussion on buttons in the _ RIPscrip Graphics Protocol Specification_ developed by the now-defunct TeleGrafix (for example, version 1.54 from July 1993). This specification was designed for building graphical user interfaces for online bulletin board systems under the EGA display mode.  Besides RIPscrip, though, many videotex systems (information exchange systems involving a video screen) in the 1980s and early 1990s did not support displaying images or line drawings in addition to text; an exception is CSA T500-1983/ANSI X3.110-1983, the North American Presentation Layer Protocol Syntax (for an overview see the series of articles titled "NAPLPS: A New Standard for Text and Graphics" in _BYTE_, February 1983, March 1983, April 1983, and May 1983).
 
-[^27]: _The Microsoft Windows User Experience_ considers an animation to be fluid only if it runs at 16 or more frames per second.  For an example of an animation in the form of a single image file, see Herman Rodent, "Animation in Win32", Microsoft Developer Network, Feb. 1, 1994.
+[^27]: I am reminded of the way textures were created for the modern game _QUOD_ by "Daivuk": they were stored as editing commands such as bevels, sunken areas, and tiling.
 
-[^28]: For example, an image can be drawn with four variations in width and height: 32 &times; 32, 40 &times; 40, 32 &times; 24, and 32 &times; 16 pixels.  Multiple sizes and vector versions of a graphic are useful for several reasons, including:<br>(1) to accommodate different display modes and pixel densities;<br>(2) to render parts of the graphic more crisply, especially if their [**smallest feature would measure less than twice the spacing between pixels**](http://rastertragedy.com/RTRCh1.htm).<br>They are useful for toolbar icons, for example, especially nowadays where the icon style is a single-color filled outline akin to a typographic symbol.  Indeed, even 16-&times;-15-pixel images often used as toolbar icons are, in many cases, ultimately vector graphics consisting of polygons and simple line segments.
+[^28]: _The Microsoft Windows User Experience_ considers an animation to be fluid only if it runs at 16 or more frames per second.  For an example of an animation in the form of a single image file, see Herman Rodent, "Animation in Win32", Microsoft Developer Network, Feb. 1, 1994.
 
-[^29]: _The Microsoft Windows User Experience_, which applies to Windows 98 and Windows 2000.
+[^29]: For example, an image can be drawn with four variations in width and height: 32 &times; 32, 40 &times; 40, 32 &times; 24, and 32 &times; 16 pixels.  Multiple sizes and vector versions of a graphic are useful for several reasons, including:<br>(1) to accommodate different display modes and pixel densities;<br>(2) to render parts of the graphic more crisply, especially if their [**smallest feature would measure less than twice the spacing between pixels**](http://rastertragedy.com/RTRCh1.htm).<br>They are useful for toolbar icons, for example, especially nowadays where the icon style is a single-color filled outline akin to a typographic symbol.  Indeed, even 16-&times;-15-pixel images often used as toolbar icons are, in many cases, ultimately vector graphics consisting of polygons and simple line segments.
 
-[^30]: "Wizard 97" (1999) and "Backward Compatible Wizard 97", part of the Windows Platform SDK, April 2000.
+[^30]: _The Microsoft Windows User Experience_, which applies to Windows 98 and Windows 2000.
 
-[^31]: [**Matt Saettler, "Graphics Design and Optimization"**](https://scholar.google.com/scholar?q=Matt+Saettler,+Graphics+Design+and+Optimization), Multimedia Technical Note (Microsoft), 1992.
+[^31]: "Wizard 97" (1999) and "Backward Compatible Wizard 97", part of the Windows Platform SDK, April 2000.
 
-[^32]: [**W. Cherry and K. Marsh, "Adding 3-D Effects to Controls"**](https://scholar.google.com/scholar?q=W.+Cherry+and+K.+Marsh,+Adding+3-D+Effects+to+Controls), Technical Note (Microsoft), 1992-1993.
+[^32]: [**Matt Saettler, "Graphics Design and Optimization"**](https://scholar.google.com/scholar?q=Matt+Saettler,+Graphics+Design+and+Optimization), Multimedia Technical Note (Microsoft), 1992.
 
-[^33]: Microsoft Knowledge Base article Q69079, "How to Give a 3-D Effect to Windows Controls".
+[^33]: [**W. Cherry and K. Marsh, "Adding 3-D Effects to Controls"**](https://scholar.google.com/scholar?q=W.+Cherry+and+K.+Marsh,+Adding+3-D+Effects+to+Controls), Technical Note (Microsoft), 1992-1993.
 
-[^34]: [**K. Brockschmidt, "A Primer on Designing Custom Controls"**](https://scholar.google.com/scholar?q=K.+Brockschmidt,+A+Primer+on+Designing+Custom+Controls), _Microsoft Systems Journal_ 7(2), March 1992.
+[^34]: Microsoft Knowledge Base article Q69079, "How to Give a 3-D Effect to Windows Controls".
 
-[^35]: [**K. P. Welch, "Extending the Windows 3.0 Interface with Installable Custom Controls"**](https://scholar.google.com/scholar?q=K.+P.+Welch,+Extending+the+Windows+3.0+Interface+with+Installable+Custom+Controls), _Microsoft Systems Journal_ 5(4), July 1990.
+[^35]: [**K. Brockschmidt, "A Primer on Designing Custom Controls"**](https://scholar.google.com/scholar?q=K.+Brockschmidt,+A+Primer+on+Designing+Custom+Controls), _Microsoft Systems Journal_ 7(2), March 1992.
 
-[^36]: [**Kyle Marsh, "Implementing a Status Bar"**](https://scholar.google.com/scholar?q=Kyle+Marsh,+Implementing+a+Status+Bar), Technical Note (Microsoft), April 2, 1992.
+[^36]: [**K. P. Welch, "Extending the Windows 3.0 Interface with Installable Custom Controls"**](https://scholar.google.com/scholar?q=K.+P.+Welch,+Extending+the+Windows+3.0+Interface+with+Installable+Custom+Controls), _Microsoft Systems Journal_ 5(4), July 1990.
 
-[^37]: [**Kyle Marsh, "Creating a Toolbar"**](https://scholar.google.com/scholar?q=Kyle+Marsh,+Creating+a+Toolbar), Technical Note (Microsoft), December 31, 1992.
+[^37]: [**Kyle Marsh, "Implementing a Status Bar"**](https://scholar.google.com/scholar?q=Kyle+Marsh,+Implementing+a+Status+Bar), Technical Note (Microsoft), April 2, 1992.
 
-[^38]: The "Visual Design Guide" that came with Microsoft Visual Basic 3.0 Professional Edition.
+[^38]: [**Kyle Marsh, "Creating a Toolbar"**](https://scholar.google.com/scholar?q=Kyle+Marsh,+Creating+a+Toolbar), Technical Note (Microsoft), December 31, 1992.
 
-[^39]: [**"Tip 53: Adding Three-Dimensional Effects to Visual Basic Controls"**](https://scholar.google.com/scholar?q=Tip+53+Adding+Three-Dimensional+Effects+to+Visual+Basic+Controls), Visual Basic Tips, April 10, 1995.
+[^39]: The "Visual Design Guide" that came with Microsoft Visual Basic 3.0 Professional Edition.
 
-[^40]: _Common User Access: Basic Interface Design Guide_ and _Common User Access: Advanced Interface Design Guide_, which apply to Windows version 3.0 and Presentation Manager.
+[^40]: [**"Tip 53: Adding Three-Dimensional Effects to Visual Basic Controls"**](https://scholar.google.com/scholar?q=Tip+53+Adding+Three-Dimensional+Effects+to+Visual+Basic+Controls), Visual Basic Tips, April 10, 1995.
 
-[^41]: Shiz Kobara, _Visual Design with OSF/Motif_, Addison-Wesley, 1991.
+[^41]: _Common User Access: Basic Interface Design Guide_ and _Common User Access: Advanced Interface Design Guide_, which apply to Windows version 3.0 and Presentation Manager.
 
-[^42]: _OSF/Motif Style Guide_ (releases 1.1, 1.2, and 2.0), and _OSF/Motif Widget Writer's Guide_.
+[^42]: Shiz Kobara, _Visual Design with OSF/Motif_, Addison-Wesley, 1991.
 
-[^43]: Microsoft Corp., _The Windows Interface: An Application Design Guide_, Microsoft Press, 1992.  ISBN 1-55615-384-8.  This guide applies to Windows version 3.1.
+[^43]: _OSF/Motif Style Guide_ (releases 1.1, 1.2, and 2.0), and _OSF/Motif Widget Writer's Guide_.
 
-[^44]: _Motif Reference Manual_ (Volume Six B) and _XView Reference Manual_ (Volume Seven B), from the X Window System series published by O'Reilly & Associates.
+[^44]: Microsoft Corp., _The Windows Interface: An Application Design Guide_, Microsoft Press, 1992.  ISBN 1-55615-384-8.  This guide applies to Windows version 3.1.
 
-[^45]: _Macintosh Human Interface Guidelines_, 1992 ([**https://doi.org/10.5555/573097**](https://doi.org/10.5555/573097)); Addison-Wesley, 1995 (ISBN 0-201-62216-5).
+[^45]: _Motif Reference Manual_ (Volume Six B) and _XView Reference Manual_ (Volume Seven B), from the X Window System series published by O'Reilly & Associates.
 
-[^46]: _Mac OS 8 Human Interface Guidelines_ (addendum to _Macintosh User Interface Guidelines_), Sep. 2, 1997.
+[^46]: _Macintosh Human Interface Guidelines_, 1992 ([**https://doi.org/10.5555/573097**](https://doi.org/10.5555/573097)); Addison-Wesley, 1995 (ISBN 0-201-62216-5).
 
-[^47]: [**"Color, Windows and 7.0"**](https://scholar.google.com/scholar?q=Color,+Windows+and+7.0), Apple Technical Note TB33, Oct. 1, 1992.
+[^47]: _Mac OS 8 Human Interface Guidelines_ (addendum to _Macintosh User Interface Guidelines_), Sep. 2, 1997.
 
-[^48]: [**E. Voas, "Appearance: Not Just Another Pretty Interface"**](https://scholar.google.com/scholar?q=E.+Voas,+Appearance+Not+Just+Another+Pretty+Interface), _develop_ (Apple), June 1997.
+[^48]: [**"Color, Windows and 7.0"**](https://scholar.google.com/scholar?q=Color,+Windows+and+7.0), Apple Technical Note TB33, Oct. 1, 1992.
 
-[^49]: [**J. Osborne, D. Thomas, "Working in the Third Dimension"**](https://scholar.google.com/scholar?q=J.+Osborne,+D.+Thomas,+Working+in+the+Third+Dimension), _develop_ (Apple), September 1993, describes the authors' suggestions for the three-dimensional appearance of buttons and certain other interface elements compatible with System 7 of the Macintosh Operating System.
+[^49]: [**E. Voas, "Appearance: Not Just Another Pretty Interface"**](https://scholar.google.com/scholar?q=E.+Voas,+Appearance+Not+Just+Another+Pretty+Interface), _develop_ (Apple), June 1997.
 
-[^50]: Commodore-Amiga, Inc., _Amiga User Interface Style Guide_, Addison-Wesley, 1991. Suggested to me by a Reddit community.
+[^50]: [**J. Osborne, D. Thomas, "Working in the Third Dimension"**](https://scholar.google.com/scholar?q=J.+Osborne,+D.+Thomas,+Working+in+the+Third+Dimension), _develop_ (Apple), September 1993, describes the authors' suggestions for the three-dimensional appearance of buttons and certain other interface elements compatible with System 7 of the Macintosh Operating System.
 
-[^51]: C. Petzold, _Programming Windows: The Microsoft Guide to Writing Applications for Windows 3_, Microsoft Press, 1990.
+[^51]: Commodore-Amiga, Inc., _Amiga User Interface Style Guide_, Addison-Wesley, 1991. Suggested to me by a Reddit community.
 
-[^52]: NeXT Computer Inc., _NeXTSTEP User Interface Guidelines_, Addison-Wesley, 1992. ISBN 0-201-63250-0.
+[^52]: C. Petzold, _Programming Windows: The Microsoft Guide to Writing Applications for Windows 3_, Microsoft Press, 1990.
 
-[^53]: The resulting color may vary slightly from the one calculated by the Motif toolkit, because of rounding errors committed by that toolkit.
+[^53]: NeXT Computer Inc., _NeXTSTEP User Interface Guidelines_, Addison-Wesley, 1992. ISBN 0-201-63250-0.
 
-[^54]: The "safety palette", also known as the "Web safe" colors, consists of 216 colors that are uniformly spaced in the red&ndash;green&ndash;blue color cube.  Robert Hess's article "[**The Safety Palette**](https://learn.microsoft.com/en-us/previous-versions/ms976419(v=msdn.10))", 1996, described the advantage that images that use only colors in this palette won't dither when displayed by Web browsers on displays that can show up to 256 colors at once. (See also [**Wikipedia**](http://en.wikipedia.org/wiki/Web_colors). Dithering is the scattering of colors in a limited set to simulate colors outside that set.)
+[^54]: The resulting color may vary slightly from the one calculated by the Motif toolkit, because of rounding errors committed by that toolkit.
